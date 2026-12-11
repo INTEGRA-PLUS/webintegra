@@ -5,7 +5,7 @@ import empresa from '../../config/empresa';
  * Globe - Globo terráqueo 3D de puntos (WebGL, librería cobe ~6 KB).
  *
  * Mira a Colombia, marca la sede y los municipios con cobertura y lanza arcos
- * animados desde Pandi hacia ciudades del mundo: la idea de «Acercando el
+ * animados desde Pandi hacia ciudades del mundo: la idea de «Acercando al
  * Mundo». Se balancea solo y se puede arrastrar; al soltarlo vuelve a
  * Colombia. cobe se carga aparte (import dinámico) para no pesar en el resto
  * del sitio. Con prefers-reduced-motion queda quieto.

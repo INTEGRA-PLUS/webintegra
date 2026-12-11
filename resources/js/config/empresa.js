@@ -16,13 +16,20 @@ export function waLink(mensaje) {
 const empresa = {
   razonSocial: 'Grupo Belcom de Colombia S.A.S.',
   nit: '900994246-4',
-  eslogan: 'Acercando el Mundo',
+  eslogan: 'Acercando al mundo',
 
   telefono: '322 485 2783',
   telefonoHref: 'tel:+573224852783',
   whatsapp: '322 485 2783',
   whatsappUrl: waLink(),
   correo: 'contactenos@belcom.net.co',
+  // Correos para trámites regulatorios (publicados por Belcom en belcom.net.co)
+  correoDatos: 'protecciondedatos@belcom.net.co', // Ley 1581: consultas y reclamos de datos
+  correoAbuso: 'abuso@belcom.net.co', // Ley 679: denuncias de contenido ilegal
+
+  // Portales de Integra (tenant belcomit.online/software)
+  portalClientes: 'https://belcomit.online/software/portal',
+  portalPagos: 'https://belcomit.online/software/portal-pagos',
 
   direccion: 'Avenida 3 # 1-45, Pandi, Cundinamarca',
 

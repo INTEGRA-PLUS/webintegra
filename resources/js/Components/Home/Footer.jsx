@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from '@inertiajs/react';
-import { Facebook, Instagram, Phone, Mail, MapPin } from 'lucide-react';
+import { Facebook, Instagram, Phone, Mail, MapPin, CreditCard, UserRound } from 'lucide-react';
 import empresa from '../../config/empresa';
 
 /**
@@ -21,9 +21,11 @@ const COLUMNAS = [
     titulo: 'Usuarios',
     links: [
       { label: 'PQRS', href: '/pqrs' },
-      { label: 'Documentos', href: '/documentos' },
       { label: 'Normatividad', href: '/normatividad' },
-      { label: 'Protección al usuario', href: '/normatividad' },
+      { label: 'Derechos del usuario', href: '/normatividad#pqr', anchor: true },
+      { label: 'Protección de menores', href: '/normatividad#menores', anchor: true },
+      { label: 'Datos personales', href: '/normatividad#datos', anchor: true },
+      { label: 'Documentos', href: '/documentos' },
     ],
   },
 ];
@@ -131,12 +133,28 @@ export default function Footer() {
                 {empresa.direccion}
               </li>
             </ul>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <a href={empresa.portalPagos} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-tevesat-glow px-4 py-2.5 text-sm font-bold text-tevesat-ink transition-colors hover:bg-white">
+                <CreditCard size={16} />
+                Pagar factura
+              </a>
+              <a href={empresa.portalClientes} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-white/80 transition-colors hover:border-white/40 hover:text-white">
+                <UserRound size={16} />
+                Portal de clientes
+              </a>
+            </div>
           </div>
         </div>
 
         <div className="relative border-t border-white/10">
           <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-sm text-white/40 sm:px-8 md:flex-row md:items-center md:justify-between">
             <p>© {year} {import.meta.env.VITE_NOMBRE_EMPRESA}. Todos los derechos reservados.</p>
+            <p className="flex flex-wrap gap-x-4 gap-y-1">
+              <span>Accesibilidad:</span>
+              <a href="https://www.convertic.gov.co/641/w3-channel.html" target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-white hover:underline">ConverTIC</a>
+              <a href="https://www.signosenred.gov.co/" target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-white hover:underline">Signos en Red</a>
+              <a href="https://www.teprotejo.org/" target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-white hover:underline">Denuncia abuso infantil: Te Protejo</a>
+            </p>
             <p>{empresa.razonSocial} · NIT {empresa.nit}</p>
           </div>
         </div>

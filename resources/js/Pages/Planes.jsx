@@ -7,15 +7,13 @@ import PageHeader from '../Components/Home/PageHeader';
 import SectionTitle from '../Components/Home/SectionTitle';
 import FinalCta from '../Components/Home/FinalCta';
 import Reveal from '../Components/Fx/Reveal';
-import PlanCard from '../Components/Plans/PlanCard';
-import { PLAN_GROUPS } from '../Components/Plans/data/plans';
+import PlanTabs from '../Components/Plans/PlanTabs';
 
 /**
- * Planes - Página completa de planes (/planes).
- * Si plans.js tiene más de una categoría, aparecen pestañas.
+ * Planes - Página completa de planes (/planes): fibra, radio y TV digital.
  */
 const INCLUDED = [
-  { icon: Wifi, title: 'Cobertura rural', text: 'Llegamos a hogares, fincas y negocios fuera del casco urbano.' },
+  { icon: Wifi, title: 'Fibra y radio', text: 'Fibra óptica o radioenlace según la zona, para llegar también fuera del casco urbano.' },
   { icon: ReceiptText, title: 'Precios claros', text: 'Tarifa mensual fija; los precios publicados no incluyen IVA.' },
   { icon: Headphones, title: 'Atención directa', text: 'Por WhatsApp, teléfono o en nuestra sede de Pandi.' },
   { icon: Gauge, title: 'Mide tu velocidad', text: 'Comprueba tu conexión cuando quieras con nuestro test.' },
@@ -31,6 +29,14 @@ const FAQS = [
     a: 'No. Los precios publicados están en pesos colombianos y no incluyen IVA.',
   },
   {
+    q: '¿Qué significa la prioridad de los planes de fibra?',
+    a: 'Cuando la red está muy ocupada, el tráfico de los planes con prioridad más alta se atiende primero. Los tres planes de fibra son con reúso: el canal se comparte con otros usuarios.',
+  },
+  {
+    q: '¿Puedo contratar TV Digital?',
+    a: 'Sí. TV Digital incluye canales nacionales y locales por $10.000 al mes. Escríbenos por WhatsApp para agregarla.',
+  },
+  {
     q: '¿Puedo cambiar de plan más adelante?',
     a: 'Sí. Contáctanos por WhatsApp o en nuestra sede y te ayudamos con el cambio de plan.',
   },
@@ -41,11 +47,7 @@ const FAQS = [
 ];
 
 export default function Planes() {
-  const tabs = Object.keys(PLAN_GROUPS);
-  const [activeTab, setActiveTab] = useState(tabs[0]);
   const [openFaq, setOpenFaq] = useState(0);
-  const plans = PLAN_GROUPS[activeTab].plans;
-  const maxSpeed = Math.max(...plans.map((p) => Number(p.speed)));
 
   return (
     <div className="min-h-screen bg-white">
@@ -55,38 +57,13 @@ export default function Planes() {
       <PageHeader
         icon={Zap}
         eyebrow="Planes de internet"
-        title={<>Elige tu <span className="text-gradient-brand">velocidad</span></>}
-        text="Internet para hogares, fincas y negocios rurales. Precios mensuales en pesos colombianos, sin IVA."
+        title={<>Elige tu <span className="text-gradient-brand">plan</span></>}
+        text="Internet por fibra óptica o radio y TV digital para hogares, fincas y negocios rurales. Precios mensuales en pesos colombianos, sin IVA."
       />
 
       <section className="relative -mt-10 px-5 pb-24 sm:px-8">
         <div className="mx-auto max-w-6xl">
-          {tabs.length > 1 && (
-            <div className="mb-10 flex justify-center">
-              <div className="inline-flex gap-1 rounded-2xl border border-gray-200 bg-white p-1.5 shadow-sm">
-                {tabs.map((key) => (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => setActiveTab(key)}
-                    className={`rounded-xl px-6 py-2.5 text-sm font-semibold transition-colors ${
-                      activeTab === key ? 'bg-tevesat-ink text-white' : 'text-gray-500 hover:text-tevesat-ink'
-                    }`}
-                  >
-                    {PLAN_GROUPS[key].label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {plans.map((plan, i) => (
-              <Reveal key={`${activeTab}-${plan.name}`} delay={i * 120}>
-                <PlanCard plan={plan} maxSpeed={maxSpeed} />
-              </Reveal>
-            ))}
-          </div>
+          <PlanTabs />
         </div>
       </section>
 

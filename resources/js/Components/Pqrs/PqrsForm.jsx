@@ -26,7 +26,10 @@ export default function PqrsForm() {
     documento: '',
     email: '',
     telefono: '',
+    municipio: empresa.municipios[0],
+    direccion: '',
     asunto: '',
+    autoriza: false,
     mensaje: '',
   });
   const [error, setError] = useState('');
@@ -34,8 +37,8 @@ export default function PqrsForm() {
   const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type, checked } = e.target;
+    setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
   };
 
   const validate = () => {
@@ -43,8 +46,10 @@ export default function PqrsForm() {
     if (!form.documento.trim()) return 'El número de documento es requerido';
     if (!form.email.trim() || !form.email.includes('@')) return 'Ingresa un correo válido';
     if (!form.telefono.trim()) return 'El teléfono es requerido';
+    if (!form.direccion.trim()) return 'Indica una dirección de notificación (física o correo)';
     if (!form.asunto.trim()) return 'El asunto es requerido';
     if (!form.mensaje.trim()) return 'Cuéntanos tu solicitud en el mensaje';
+    if (!form.autoriza) return 'Debes autorizar el tratamiento de tus datos para radicar la solicitud';
     return '';
   };
 
@@ -63,6 +68,8 @@ export default function PqrsForm() {
       `Documento: ${form.documento}`,
       `Correo: ${form.email}`,
       `Teléfono: ${form.telefono}`,
+      `Municipio: ${form.municipio}`,
+      `Dirección de notificación: ${form.direccion}`,
       `Asunto: ${form.asunto}`,
       '',
       form.mensaje,
@@ -197,6 +204,29 @@ export default function PqrsForm() {
           </div>
         </div>
 
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div>
+            <label className={labelClass} htmlFor="pqrs-municipio">Municipio</label>
+            <select id="pqrs-municipio" name="municipio" value={form.municipio} onChange={handleChange} className={inputClass}>
+              {empresa.cobertura.map((m) => (
+                <option key={m.nombre} value={m.nombre}>{m.nombre} ({m.departamento})</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className={labelClass} htmlFor="pqrs-direccion">Dirección de notificación</label>
+            <input
+              id="pqrs-direccion"
+              type="text"
+              name="direccion"
+              value={form.direccion}
+              onChange={handleChange}
+              placeholder="Vereda, finca o dirección; o tu correo"
+              className={inputClass}
+            />
+          </div>
+        </div>
+
         <div>
           <label className={labelClass}>Asunto</label>
           <input
@@ -221,6 +251,24 @@ export default function PqrsForm() {
           ></textarea>
         </div>
 
+        <label className="flex items-start gap-3 text-sm text-gray-500">
+          <input
+            type="checkbox"
+            name="autoriza"
+            checked={form.autoriza}
+            onChange={handleChange}
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-tevesat-primary focus:ring-tevesat-primary"
+          />
+          <span>
+            Autorizo a {empresa.razonSocial} a tratar mis datos personales para atender esta solicitud,
+            según su{' '}
+            <a href="/normatividad#datos" target="_blank" rel="noopener noreferrer" className="font-semibold text-tevesat-primary underline">
+              política de tratamiento de datos
+            </a>{' '}
+            (Ley 1581 de 2012).
+          </span>
+        </label>
+
         <button
           type="submit"
           disabled={loading}
@@ -231,7 +279,7 @@ export default function PqrsForm() {
         </button>
 
         <p className="text-center text-[11px] font-medium text-gray-400">
-          Responderemos tu solicitud dentro de los términos establecidos por la ley.
+          Respondemos en un plazo máximo de 15 días hábiles desde el día siguiente a la radicación.
         </p>
       </form>
     </div>

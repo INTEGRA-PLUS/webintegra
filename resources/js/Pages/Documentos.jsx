@@ -32,31 +32,42 @@ export default function Documentos() {
     { title: 'Condiciones de calidad del servicio de internet', href: null },
   ];
 
+  // Normas vigentes del sector (enlaces oficiales comprobados en dic. 2026).
   const laws = [
+    {
+      title: 'Ley 1341 de 2009',
+      description: 'Marco general del sector TIC en Colombia (modificada por la Ley 1978 de 2019).',
+      href: 'https://normograma.mintic.gov.co/mintic/compilacion/docs/ley_1341_2009.htm',
+    },
+    {
+      title: 'Resolución CRC 5050 de 2016',
+      description: 'Compilación de la regulación de la CRC: régimen de protección de los usuarios, calidad y neutralidad de red.',
+      href: 'https://normograma.crcom.gov.co/crc/compilacion/docs/resolucion_crc_5050_2016.htm',
+    },
+    {
+      title: 'Resolución CRC 5111 de 2017',
+      description: 'Régimen de protección de los derechos de los usuarios de servicios de comunicaciones.',
+      href: 'https://www.crcom.gov.co/sites/default/files/normatividad/00005111.pdf',
+    },
+    {
+      title: 'Resolución CRC 3502 de 2011',
+      description: 'Condiciones regulatorias de la neutralidad en internet.',
+      href: 'https://www.crcom.gov.co/sites/default/files/normatividad/00003502.pdf',
+    },
     {
       title: 'Ley 679 de 2001',
       description: 'Estatuto para prevenir y contrarrestar la explotación, la pornografía y el turismo sexual con menores de edad.',
       href: 'https://normograma.mintic.gov.co/mintic/compilacion/docs/pdf/ley_0679_2001.pdf',
     },
     {
-      title: 'Ley 1341 de 2009',
-      description: 'Marco general del sector de Tecnologías de la Información y las Comunicaciones en Colombia.',
-      href: 'https://www.mintic.gov.co/portal/715/articles-6398_Ley_1341_2009.pdf',
+      title: 'Ley 1581 de 2012',
+      description: 'Régimen general de protección de datos personales.',
+      href: 'https://normograma.mintic.gov.co/mintic/compilacion/docs/ley_1581_2012.htm',
     },
     {
-      title: 'Resolución 3066 de 2011',
-      description: 'Régimen integral de protección de los derechos de los usuarios de los servicios de comunicaciones.',
-      href: 'https://www.sic.gov.co/sites/default/files/normatividad/00003066.pdf',
-    },
-    {
-      title: 'Resolución 3067 de 2011',
-      description: 'Condiciones de calidad para la prestación de los servicios de telecomunicaciones.',
-      href: 'https://normograma.mintic.gov.co/mintic/compilacion/docs/pdf/resolucion_crc_3067_2011.pdf',
-    },
-    {
-      title: 'Resolución CRC 5151 de 2017',
-      description: 'Régimen de protección de los derechos de los usuarios de servicios de comunicaciones.',
-      href: 'https://www.crcom.gov.co/sites/default/files/normatividad/00005151.pdf',
+      title: 'Ley 1480 de 2011',
+      description: 'Estatuto del Consumidor.',
+      href: 'https://normograma.mintic.gov.co/mintic/compilacion/docs/ley_1480_2011.htm',
     },
     {
       title: 'Ley 2108 de 2021',

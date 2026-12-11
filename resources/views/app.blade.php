@@ -9,7 +9,7 @@
 
         <!-- Favicon -->
         <link rel="icon" type="image/png" href="/images/empresa/favicon.png">
-        <meta name="description" content="Belcom it: internet para hogares, fincas y empresas de zonas rurales de Cundinamarca y Tolima.">
+        <meta name="description" content="Belcom it, acercando al mundo: internet por fibra óptica y radio y TV digital para hogares, fincas y empresas de zonas rurales de Cundinamarca y Tolima.">
         <meta name="theme-color" content="#1e4f63">
 
         <!-- Fonts -->

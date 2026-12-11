@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, CreditCard, UserRound } from 'lucide-react';
 import empresa, { waLink } from '../../config/empresa';
 
 /**
@@ -9,7 +9,24 @@ import empresa, { waLink } from '../../config/empresa';
  * Es la misma en todas las páginas: sobre el hero oscuro queda casi
  * transparente y al hacer scroll se vuelve vidrio con borde. Desde 1024 px
  * muestra los enlaces; por debajo, menú desplegable.
+ *
+ * Encima va una franja para clientes (línea de WhatsApp, portal de clientes y
+ * pago de factura de Integra) que se recoge al hacer scroll.
  */
+
+// Icono de WhatsApp (lucide no lo trae).
+function WhatsAppIcon({ size = 14 }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
+      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.05.69C5.78.69.68 5.79.68 12.05c0 2 .52 3.96 1.52 5.68L.58 23.62l6.03-1.58a11.33 11.33 0 0 0 5.43 1.38h.01c6.26 0 11.36-5.1 11.36-11.37 0-3.04-1.18-5.89-3.32-8.03z" />
+    </svg>
+  );
+}
+
+const CLIENT_LINKS = [
+  { label: 'Portal de clientes', href: empresa.portalClientes, icon: UserRound },
+  { label: 'Pagar factura', href: empresa.portalPagos, icon: CreditCard },
+];
 const NAV_LINKS = [
   { label: 'Planes', href: '/planes' },
   { label: 'Cobertura', href: '/#cobertura', anchor: true },
@@ -45,6 +62,27 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      {/* Franja para clientes (escritorio). Se recoge al hacer scroll. */}
+      <div
+        className={`mx-auto hidden max-w-7xl items-center justify-between overflow-hidden px-2 text-xs text-white/60 transition-all duration-500 lg:flex ${
+          scrolled ? 'max-h-0 pb-0 opacity-0' : 'max-h-10 pb-2.5 opacity-100'
+        }`}
+      >
+        <a href={empresa.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white">
+          <span className="text-[#25D366]"><WhatsAppIcon /></span>
+          Línea de atención WhatsApp <strong className="font-semibold text-white">{empresa.whatsapp}</strong>
+        </a>
+        <div className="flex items-center gap-5">
+          {CLIENT_LINKS.map((l) => (
+            <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium hover:text-tevesat-glow">
+              <l.icon size={14} />
+              {l.label}
+              <ArrowUpRight size={12} className="opacity-60" />
+            </a>
+          ))}
+        </div>
+      </div>
+
       <nav
         className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-4 py-2.5 transition-all duration-500 sm:px-6 ${
           scrolled || open || !overHero
@@ -100,13 +138,28 @@ export default function Navbar() {
               className="block rounded-xl px-4 py-3 text-base font-medium text-white/80 hover:bg-white/5 hover:text-white"
             />
           ))}
+          <div className="mt-2 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
+            {CLIENT_LINKS.map((l) => (
+              <a
+                key={l.label}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-xl border border-white/15 px-3 py-3 text-sm font-semibold text-white/85"
+              >
+                <l.icon size={16} />
+                {l.label}
+              </a>
+            ))}
+          </div>
           <a
             href={empresa.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 block rounded-xl bg-tevesat-glow px-4 py-3 text-center font-bold text-tevesat-ink"
+            className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-tevesat-glow px-4 py-3 text-center font-bold text-tevesat-ink"
           >
-            Contratar por WhatsApp
+            <WhatsAppIcon size={18} />
+            WhatsApp {empresa.whatsapp}
           </a>
         </div>
       )}
