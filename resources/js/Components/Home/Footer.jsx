@@ -1,5 +1,6 @@
 import React from 'react';
-import { Facebook, Instagram, Youtube, Linkedin, Phone, Mail, MapPin, ArrowUp } from 'lucide-react';
+import { Facebook, Instagram, Phone, Mail, MapPin, ArrowUp } from 'lucide-react';
+import empresa from '../../config/empresa';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -22,21 +23,23 @@ export default function Footer() {
               </div>
 
               <p className="text-gray-500 text-lg font-medium leading-relaxed max-w-sm">
-                Conectando familias y negocios con lo mejor en tecnología. <br />
-                <span className="text-tevesat-primary font-black">¡Más cerca es mejor!</span>
+                Internet para hogares, fincas y empresas de zonas rurales. <br />
+                <span className="text-tevesat-primary font-black">{empresa.eslogan}</span>
               </p>
 
               <div className="flex flex-wrap gap-4">
                 {[
-                  { Icon: Facebook, href: '#' },
-                  { Icon: Instagram, href: '#' },
-                  { Icon: Youtube, href: '#' },
-                  { Icon: Linkedin, href: '#' },
-                  { Icon: TwitterIcon, href: '#' },
-                ].map((social, i) => (
+                  { Icon: Facebook, href: empresa.redes.facebook, label: 'Facebook' },
+                  { Icon: Instagram, href: empresa.redes.instagram, label: 'Instagram' },
+                  { Icon: TiktokIcon, href: empresa.redes.tiktok, label: 'TikTok' },
+                  { Icon: TwitterIcon, href: empresa.redes.x, label: 'X' },
+                ].map((social) => (
                   <a
-                    key={i}
+                    key={social.label}
                     href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
                     className="w-12 h-12 rounded-full bg-white border border-gray-200 flex items-center justify-center text-tevesat-tertiary-dark hover:bg-tevesat-primary hover:text-white hover:border-tevesat-primary transition-all duration-500 hover:-translate-y-2 shadow-sm"
                   >
                     <social.Icon size={20} />
@@ -50,11 +53,10 @@ export default function Footer() {
               <h4 className="text-base font-black uppercase tracking-widest text-tevesat-primary mb-8 italic">Sitios de Interés</h4>
               <ul className="space-y-4">
                 {[
-                  { label: 'Planes de Internet', href: '#' },
+                  { label: 'Planes de Internet', href: '/planes' },
                   { label: 'Medidor de Velocidad', href: '/speedtest' },
-                  { label: 'Cámaras de Seguridad', href: '/servicios/cctv' },
-                  { label: 'Soluciones PYME', href: '/servicios/redes-inalambricas' },
-                  { label: 'Trabaja con nosotros', href: '/#contacto' },
+                  { label: 'PQRS', href: '/pqrs' },
+                  { label: 'Contáctanos', href: '/#contacto' },
                 ].map((item) => (
                   <li key={item.label}>
                     <a href={item.href} className="text-gray-500 hover:text-tevesat-primary transition-all font-bold text-sm uppercase tracking-wider flex items-center gap-2 group">
@@ -94,32 +96,32 @@ export default function Footer() {
               <h4 className="text-base font-black uppercase tracking-widest text-tevesat-primary mb-8 italic">Contacto</h4>
 
               <div className="space-y-6">
-                <a href="tel:+573144333896" className="flex items-center gap-4 group">
+                <a href={empresa.telefonoHref} className="flex items-center gap-4 group">
                   <div className="w-12 h-12 rounded-2xl bg-white border border-gray-200 flex items-center justify-center text-tevesat-primary group-hover:bg-tevesat-primary group-hover:text-white transition-all duration-300">
                     <Phone size={22} strokeWidth={2.5} />
                   </div>
                   <div>
-                    <p className="text-tevesat-tertiary-dark font-black text-lg leading-none">300 460 3927</p>
-                    <p className="text-gray-400 text-[10px] font-black uppercase tracking-widest mt-1">Soporte · Ventas · Finanzas</p>
+                    <p className="text-tevesat-tertiary-dark font-black text-lg leading-none">{empresa.telefono}</p>
+                    <p className="text-gray-400 text-[10px] font-black uppercase tracking-widest mt-1">Soporte · Ventas</p>
                   </div>
                 </a>
 
-                <a href="https://wa.me/573144333896" className="flex items-center gap-4 group">
+                <a href={empresa.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
                   <div className="w-12 h-12 rounded-2xl bg-white border border-gray-200 flex items-center justify-center text-tevesat-primary group-hover:bg-tevesat-primary group-hover:text-white transition-all duration-300">
                     <WhatsappIcon className="w-6 h-6 text-tevesat-primary group-hover:text-white" />
                   </div>
                   <div>
-                    <p className="text-tevesat-tertiary-dark font-black text-lg leading-none">300 460 3927</p>
+                    <p className="text-tevesat-tertiary-dark font-black text-lg leading-none">{empresa.whatsapp}</p>
                     <p className="text-gray-400 text-[10px] font-black uppercase tracking-widest mt-1">WhatsApp</p>
                   </div>
                 </a>
 
-                <a href="mailto:interjassas@gmail.com" className="flex items-center gap-4 group">
+                <a href={`mailto:${empresa.correo}`} className="flex items-center gap-4 group">
                   <div className="w-12 h-12 rounded-2xl bg-white border border-gray-200 flex items-center justify-center text-tevesat-primary group-hover:bg-tevesat-primary group-hover:text-white transition-all duration-300">
                     <Mail size={22} strokeWidth={2.5} />
                   </div>
                   <div>
-                    <p className="text-tevesat-tertiary-dark font-black text-sm break-all leading-none italic">azsolucionesgerenciales@gmail.com</p>
+                    <p className="text-tevesat-tertiary-dark font-black text-sm break-all leading-none italic">{empresa.correo}</p>
                     <p className="text-gray-400 text-[10px] font-black uppercase tracking-widest mt-1">Correo</p>
                   </div>
                 </a>
@@ -129,7 +131,7 @@ export default function Footer() {
                     <MapPin size={22} strokeWidth={2.5} />
                   </div>
                   <div>
-                    <p className="text-tevesat-tertiary-dark font-black text-sm leading-snug">Zona norte kilómetro 12, Baia Kristal, torre AED</p>
+                    <p className="text-tevesat-tertiary-dark font-black text-sm leading-snug">{empresa.direccion}</p>
                     <p className="text-gray-400 text-[10px] font-black uppercase tracking-widest mt-1">Dirección</p>
                   </div>
                 </div>
@@ -149,7 +151,7 @@ export default function Footer() {
 
 
           <p className="text-gray-400 font-black uppercase text-[10px] tracking-[0.3em] text-center md:text-left">
-            NIT: 900594188-9 | <span className="text-tevesat-tertiary-dark">Razón Social: AZ Soluciones Gerenciales y Tecnologías S.A.S.</span>
+            NIT: {empresa.nit} | <span className="text-tevesat-tertiary-dark">Razón Social: {empresa.razonSocial}</span>
           </p>
 
           <button
@@ -170,6 +172,12 @@ export default function Footer() {
 const TwitterIcon = ({ size }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
+const TiktokIcon = ({ size }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
   </svg>
 );
 

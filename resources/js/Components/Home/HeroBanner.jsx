@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, ShieldCheck, Headphones, Zap, MapPin } from 'lucide-react';
+import empresa from '../../config/empresa';
 
 export default function HeroBanner() {
   return (
@@ -7,7 +8,7 @@ export default function HeroBanner() {
       id="inicio"
       className="relative flex min-h-screen items-center overflow-hidden bg-white pt-24 pb-16"
     >
-      {/* Fondo claro con acentos suaves del rojo del logo */}
+      {/* Fondo claro con acentos suaves del color del logo */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -top-40 -right-32 h-[640px] w-[640px] rounded-full bg-tevesat-primary/10 blur-[140px]" />
         <div className="absolute -bottom-40 -left-32 h-[520px] w-[520px] rounded-full bg-tevesat-primary/5 blur-[140px]" />
@@ -28,21 +29,21 @@ export default function HeroBanner() {
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-tevesat-primary/20 bg-tevesat-primary/5 px-5 py-2 animate-[fadeIn_0.8s_ease]">
             <ShieldCheck size={16} className="text-tevesat-primary" />
             <span className="text-xs font-black uppercase tracking-[0.25em] text-tevesat-primary">
-              Protección avanzada y respaldo total
+              Internet rural en Cundinamarca y Tolima
             </span>
           </div>
 
           <h1 className="mb-6 text-5xl font-black leading-[0.95] tracking-tight text-tevesat-tertiary-dark animate-[fadeIn_0.8s_ease] md:text-7xl">
-            SEGURIDAD Y<br />
-            <span className="text-tevesat-primary italic">RESPALDO</span>
+            ACERCANDO<br />
+            <span className="text-tevesat-primary italic">EL MUNDO</span>
           </h1>
 
           <p
             className="mb-10 max-w-xl text-lg font-medium leading-relaxed text-gray-500 animate-[fadeIn_0.8s_ease] md:text-xl"
             style={{ animationDelay: '0.15s' }}
           >
-            Somos tu mejor aliado. Tu tranquilidad es nuestra prioridad con soluciones
-            integrales de alta tecnología para tu hogar y tu empresa.
+            Conectamos hogares, fincas y negocios de zonas rurales con internet de
+            calidad y atención cercana en {empresa.municipios.join(', ')}.
           </p>
 
           {/* Botones CTA */}
@@ -51,7 +52,7 @@ export default function HeroBanner() {
             style={{ animationDelay: '0.3s' }}
           >
             <a
-              href="https://wa.me/573004603927"
+              href={empresa.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center justify-center gap-2 rounded-2xl bg-tevesat-primary px-9 py-5 font-black uppercase tracking-wider text-white shadow-xl shadow-tevesat-primary/30 transition-all duration-300 hover:scale-105 hover:bg-tevesat-primary-light active:scale-95"
@@ -78,7 +79,7 @@ export default function HeroBanner() {
                 <Headphones size={20} strokeWidth={2.4} />
               </div>
               <span className="text-sm font-black uppercase tracking-wide text-gray-600">
-                Soporte 24/7
+                Atención por WhatsApp
               </span>
             </div>
             <div className="flex items-center gap-3">
@@ -86,7 +87,7 @@ export default function HeroBanner() {
                 <ShieldCheck size={20} strokeWidth={2.4} />
               </div>
               <span className="text-sm font-black uppercase tracking-wide text-gray-600">
-                Respaldo Total
+                Cobertura rural
               </span>
             </div>
             <div className="flex items-center gap-3">
@@ -94,7 +95,7 @@ export default function HeroBanner() {
                 <Zap size={20} strokeWidth={2.4} />
               </div>
               <span className="text-sm font-black uppercase tracking-wide text-gray-600">
-                Fibra Óptica
+                Sede en Pandi
               </span>
             </div>
           </div>
@@ -122,14 +123,14 @@ export default function HeroBanner() {
             {/* Badge flotante */}
             <div className="absolute -bottom-6 -left-6 flex items-center gap-4 rounded-3xl border border-gray-100 bg-white/90 p-5 shadow-2xl backdrop-blur-md animate-bounce-slow">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-tevesat-primary text-lg font-black italic text-white">
-                100%
+                {empresa.municipios.length}
               </div>
               <div>
                 <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">
-                  Tecnología
+                  Municipios
                 </p>
                 <p className="text-base font-black leading-none text-tevesat-tertiary-dark">
-                  FIBRA ÓPTICA
+                  CON COBERTURA
                 </p>
               </div>
             </div>

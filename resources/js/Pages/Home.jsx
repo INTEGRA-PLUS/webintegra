@@ -10,6 +10,7 @@ import Faq from '../Components/Home/Faq';
 import ContactForm from '../Components/Home/ContactForm';
 import ImageBanner from '../Components/Home/ImageBanner';
 import Footer from '../Components/Home/Footer';
+import empresa from '../config/empresa';
 
 
 /**
@@ -57,7 +58,7 @@ export default function Home() {
 
       {/* Floating WhatsApp CTA */}
       <a 
-        href="https://wa.me/573004603927" 
+        href={empresa.whatsappUrl} 
         target="_blank" 
         rel="noopener noreferrer"
         className="fixed bottom-8 right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 animate-pulse-orange border-4 border-white"

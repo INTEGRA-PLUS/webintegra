@@ -10,7 +10,7 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
  * Configura Inertia.js con React
  */
 
-const appName = import.meta.env.VITE_NOMBRE_EMPRESA || 'AZ Soluciones';
+const appName = import.meta.env.VITE_NOMBRE_EMPRESA || 'Belcom it';
 
 createInertiaApp({
   title: (title) => `${title} - ${appName}`,

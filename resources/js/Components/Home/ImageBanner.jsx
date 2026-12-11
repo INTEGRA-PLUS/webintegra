@@ -5,7 +5,7 @@ export default function ImageBanner() {
     <section className="w-full bg-white">
       <div className="w-full relative overflow-hidden h-[400px] md:h-[550px] lg:h-[650px] xl:h-[600px] group">
         <img
-          src="/images/banner_azsoluciones.png"
+          src="/images/banner_principal.png"
           alt={`Promoción ${import.meta.env.VITE_NOMBRE_EMPRESA}`}
           className="w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-110"
         />

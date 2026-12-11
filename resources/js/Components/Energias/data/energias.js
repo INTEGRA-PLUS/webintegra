@@ -1,6 +1,7 @@
 import { Battery, Zap, Sun, Lightbulb, Droplet, Gauge, Leaf, TreePine, Wind } from 'lucide-react';
+import empresa from '../../../config/empresa';
 
-export const WHATSAPP_URL = 'https://wa.me/573004603927';
+export const WHATSAPP_URL = empresa.whatsappUrl;
 
 /**
  * Datos de la página de Energías Renovables.

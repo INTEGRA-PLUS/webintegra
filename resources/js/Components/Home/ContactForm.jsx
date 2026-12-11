@@ -172,7 +172,7 @@ export default function ContactForm() {
                         value={formData.municipio}
                         onChange={handleChange}
                         className="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-tevesat-primary/30 focus:border-tevesat-primary text-tevesat-tertiary-dark font-bold transition-all text-sm placeholder-gray-400"
-                        placeholder="Antioquia"
+                        placeholder="Pandi"
                       />
                     </div>
                   </div>
@@ -185,7 +185,7 @@ export default function ContactForm() {
                       onChange={handleChange}
                       rows="2"
                       className="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-tevesat-primary/30 focus:border-tevesat-primary text-tevesat-tertiary-dark font-bold transition-all text-sm resize-none placeholder-gray-400"
-                      placeholder="Me interesan los 1000 Megas..."
+                      placeholder="Me interesa el Plan Plus..."
                     ></textarea>
                   </div>
 

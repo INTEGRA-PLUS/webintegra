@@ -1,140 +1,69 @@
+import empresa from '../../../config/empresa';
 /**
  * Datos de planes - fuente única reutilizada por la sección destacada del Home
  * (FeaturedPlans) y por la página completa de planes (/planes).
  *
  * Cada plan: { name, tagline, speed, unit, price, period, popular, features[], tech }
+ * Planes y precios publicados por Belcom (precios en COP, sin IVA).
  */
 
-const WHATSAPP_URL = 'https://wa.me/573004603927';
+const WHATSAPP_URL = empresa.whatsappUrl;
 export { WHATSAPP_URL };
 
-// 3 planes destacados que se muestran en el Home ("Planes diseñados para ti").
+// Planes que se muestran en el Home ("Planes diseñados para ti").
 export const HOME_PLANS = [
   {
-    name: 'Plan Esencial',
-    tagline: 'Ideal para empezar',
-    speed: '200',
+    name: 'Plan Light',
+    tagline: 'Para lo esencial del día a día',
+    speed: '2',
     unit: 'MEGAS',
-    price: '59.900',
-    period: '/mes',
+    price: '50.000',
+    period: '/mes + IVA',
     popular: false,
-    tech: 'Fibra Óptica',
+    tech: 'Internet rural',
     features: [
-      'Fibra óptica 100%',
-      'Red WiFi incluida',
-      'Instalación sin costo',
-      'Soporte 24/7',
+      'Navegación, correo y redes sociales',
+      'Videollamadas básicas',
+      'Atención por WhatsApp',
     ],
   },
   {
-    name: 'Plan Familiar',
-    tagline: 'El preferido de los hogares',
-    speed: '400',
+    name: 'Plan Plus',
+    tagline: 'Para toda la familia',
+    speed: '4',
     unit: 'MEGAS',
-    price: '79.900',
-    period: '/mes',
+    price: '80.000',
+    period: '/mes + IVA',
     popular: true,
-    tech: 'Fibra Óptica',
+    tech: 'Internet rural',
     features: [
-      'Todo lo del Esencial',
-      'TV con DGO incluida',
-      'Streaming 4K sin cortes',
-      'Router de alta potencia',
+      'Clases y trabajo en casa',
+      'Video en línea',
+      'Atención por WhatsApp',
     ],
   },
   {
-    name: 'Plan Premium',
-    tagline: 'Máximo rendimiento',
-    speed: '600',
+    name: 'Plan Business',
+    tagline: 'Para fincas y negocios',
+    speed: '6',
     unit: 'MEGAS',
-    price: '99.900',
-    period: '/mes',
+    price: '120.000',
+    period: '/mes + IVA',
     popular: false,
-    tech: 'Fibra Óptica',
+    tech: 'Internet rural',
     features: [
-      'Todo lo del Familiar',
-      'Velocidad para gaming',
-      'Múltiples dispositivos',
-      'Prioridad de soporte',
+      'Varios equipos conectados',
+      'Pagos y facturación en línea',
+      'Atención por WhatsApp',
     ],
   },
 ];
 
-// Planes completos por categoría para la página /planes.
+// Planes por categoría para la página /planes. Con una sola categoría
+// la página no muestra pestañas.
 export const PLAN_GROUPS = {
-  hogar: {
-    label: 'Hogar',
-    plans: [
-      ...HOME_PLANS,
-      {
-        name: 'Plan Ultra',
-        tagline: 'Para el hogar más exigente',
-        speed: '900',
-        unit: 'MEGAS',
-        price: '129.900',
-        period: '/mes',
-        popular: false,
-        tech: 'Fibra Óptica',
-        features: [
-          'Todo lo del Premium',
-          'Hogar inteligente total',
-          'Velocidad simétrica',
-          'Atención preferencial',
-        ],
-      },
-    ],
-  },
-  empresa: {
-    label: 'Empresas',
-    plans: [
-      {
-        name: 'Plan Pyme',
-        tagline: 'Para pequeños negocios',
-        speed: '300',
-        unit: 'MEGAS',
-        price: '149.900',
-        period: '/mes',
-        popular: false,
-        tech: 'Fibra Simétrica',
-        features: [
-          'Velocidad simétrica',
-          'Soporte empresarial',
-          'Instalación profesional',
-          'Disponibilidad 99.9%',
-        ],
-      },
-      {
-        name: 'Plan Corporativo',
-        tagline: 'El más elegido por empresas',
-        speed: '500',
-        unit: 'MEGAS',
-        price: '229.900',
-        period: '/mes',
-        popular: true,
-        tech: 'Fibra Simétrica',
-        features: [
-          'Velocidad simétrica',
-          'IP fija incluida',
-          'Prioridad de red',
-          'Soporte preferencial 24/7',
-        ],
-      },
-      {
-        name: 'Plan Dedicado',
-        tagline: 'Canal dedicado de alta capacidad',
-        speed: '1000',
-        unit: 'MEGAS',
-        price: '399.900',
-        period: '/mes',
-        popular: false,
-        tech: 'Canal Dedicado',
-        features: [
-          'Canal 1:1 garantizado',
-          'SLA empresarial',
-          'IP fija y monitoreo',
-          'Ingeniero asignado',
-        ],
-      },
-    ],
+  todos: {
+    label: 'Planes',
+    plans: HOME_PLANS,
   },
 };

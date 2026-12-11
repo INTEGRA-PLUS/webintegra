@@ -6,17 +6,17 @@ export default {
      * de rama de Git para la otra empresa, se cargarán sus propios colores 
      * en lugar de requerir cambios en el archivo .env (que Git ignora).
      */
-    // Azul petróleo del logo. Lleva texto blanco encima (10:1) y también
-    // sirve como color de texto sobre fondo claro.
-    COLOR_PRINCIPAL: "#164760",
-    COLOR_SECUNDARIO: "#567484",
+    // Azul petróleo del isotipo de Belcom it. Lleva texto blanco encima (8.9:1)
+    // y también sirve como color de texto sobre fondo claro.
+    COLOR_PRINCIPAL: "#1e4f63",
+    COLOR_SECUNDARIO: "#567784",
     COLOR_TERCIARIO: "#ffffff",
     // Mismo azul: se mantiene el token para los textos que lo usan.
-    COLOR_PRINCIPAL_DEEP: "#164760",
+    COLOR_PRINCIPAL_DEEP: "#1e4f63",
     // Azul grisáceo claro del logo: solo decorativo, nunca como texto.
-    COLOR_ACENTO: "#aabfc9",
+    COLOR_ACENTO: "#a1b9c3",
 
     // Variantes calibradas para tener excelentes contrastes (Modo oscuro sofisticado)
-    COLOR_PRINCIPAL_LIGHT: "#325768", // Azul medio para hovers y brillos
-    COLOR_TERCIARIO_DARK: "#0f2f40",  // Azul petróleo profundo para textos y fondos oscuros
+    COLOR_PRINCIPAL_LIGHT: "#2f6479", // Azul medio para hovers y brillos
+    COLOR_TERCIARIO_DARK: "#12323f",  // Azul petróleo profundo para textos y fondos oscuros
 };

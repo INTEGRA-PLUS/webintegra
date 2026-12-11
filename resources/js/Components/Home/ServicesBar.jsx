@@ -1,17 +1,17 @@
 import React from 'react';
-import { Wifi, Camera } from 'lucide-react';
+import { Wifi, Building2 } from 'lucide-react';
 
 export default function ServicesBar() {
   const services = [
     {
       icon: Wifi,
       title: 'Internet Hogar',
-      description: 'Conexión rápida y confiable',
+      description: 'Para tu casa o tu finca',
     },
     {
-      icon: Camera,
-      title: 'Cámaras de Seguridad',
-      description: 'Monitoreo 24/7',
+      icon: Building2,
+      title: 'Internet Empresas',
+      description: 'Para negocios y comercios rurales',
     },
   ];
 

@@ -43,7 +43,7 @@ export default function ServicesOverview() {
             <div className="relative overflow-hidden rounded-[2.5rem] border border-gray-100 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.3)]">
               <img
                 src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1000"
-                alt="Diseño de Servicios Integra"
+                alt={`Servicios de ${import.meta.env.VITE_NOMBRE_EMPRESA}`}
                 className="h-full w-full transform object-cover transition-transform duration-1000 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-tevesat-tertiary-dark/70 via-transparent to-transparent" />
@@ -51,7 +51,7 @@ export default function ServicesOverview() {
               <div className="absolute bottom-8 left-8 right-8">
                 <div className="mb-2 flex items-center gap-3 text-sm font-bold uppercase tracking-widest text-white/90">
                   <Shield size={18} className="text-white" />
-                  Garantía de Conexión
+                  Conectividad rural
                 </div>
               </div>
             </div>
@@ -75,7 +75,7 @@ export default function ServicesOverview() {
                 <Globe size={24} className="flex-shrink-0 text-tevesat-primary" />
                 <p className="text-lg font-bold leading-tight text-tevesat-tertiary-dark">
                   INTERNET HOGAR Y EMPRESAS <br />
-                  <span className="text-sm font-medium uppercase tracking-widest text-gray-400">Al alcance de todos, zona rural y urbana</span>
+                  <span className="text-sm font-medium uppercase tracking-widest text-gray-400">Para zonas rurales y dispersas</span>
                 </p>
               </div>
 

@@ -1,11 +1,12 @@
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
+import empresa from '../../config/empresa';
 
 export default function DiscoverSection() {
   const cards = [
     {
       title: 'Internet',
-      description: 'Disfruta de una conexión 100% fibra óptica.',
+      description: 'Conexión estable para tu hogar, tu finca o tu negocio.',
       image: '/images/gamer_man_velonet_1774657602850.png',
     },
   ];
@@ -20,9 +21,9 @@ export default function DiscoverSection() {
             ¡Descubre todo lo que <span className="text-tevesat-primary">{import.meta.env.VITE_NOMBRE_EMPRESA}</span> hace por ti!
           </h2>
 
-          <button className="flex items-center gap-4 text-tevesat-tertiary-dark group bg-gray-50 pr-8 pl-2 py-2 rounded-full border border-gray-200 hover:bg-tevesat-primary hover:text-white hover:border-tevesat-primary transition-all duration-300 shadow-lg">
-            Compra ahora <MessageCircle size={24} />
-          </button>
+          <a href={empresa.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-4 text-tevesat-tertiary-dark group bg-gray-50 pr-8 pl-6 py-3 rounded-full border border-gray-200 hover:bg-tevesat-primary hover:text-white hover:border-tevesat-primary transition-all duration-300 shadow-lg font-bold">
+            Quiero mi plan <MessageCircle size={24} />
+          </a>
         </div>
 
         {/* Right Side: Cards */}

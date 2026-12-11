@@ -1,35 +1,32 @@
 import React, { useState } from 'react';
 import { Plus, Minus, HelpCircle, MessageCircle } from 'lucide-react';
+import empresa from '../../config/empresa';
 
 /**
  * Faq - Sección de Preguntas Frecuentes con acordeón interactivo.
- * Tema claro/blanco. Datos por defecto pensados para un ISP (internet/TV).
+ * Tema claro/blanco. Datos por defecto pensados para un ISP (internet).
  */
 
 const DEFAULT_FAQS = [
   {
     q: '¿Cómo sé si tengo cobertura en mi zona?',
-    a: 'Es muy fácil: déjanos tu dirección en el formulario de cobertura o escríbenos por WhatsApp y verificamos al instante la disponibilidad de fibra óptica o radio enlace en tu sector.',
+    a: `Prestamos el servicio en ${empresa.municipios.join(', ')}. Escríbenos por WhatsApp con tu vereda o dirección y verificamos la disponibilidad en tu sector.`,
   },
   {
-    q: '¿La instalación tiene algún costo?',
-    a: 'No. La instalación y activación de tu servicio es totalmente gratis en las zonas con cobertura. Sin costos ocultos ni sorpresas.',
+    q: '¿Cuánto cuestan los planes?',
+    a: 'Tenemos planes desde $50.000 al mes. Los precios están en pesos colombianos y no incluyen IVA; los encuentras todos en la sección Planes.',
   },
   {
-    q: '¿Cuánto tarda la instalación?',
-    a: 'En la mayoría de los casos instalamos en menos de 48 horas hábiles luego de confirmar la cobertura en tu dirección.',
+    q: '¿Dónde puedo atenderme en persona?',
+    a: `En nuestra sede principal: ${empresa.direccion}.`,
   },
   {
-    q: '¿Tienen permanencia o cláusulas?',
-    a: 'Nuestros planes son flexibles: puedes cambiar de plan cuando lo necesites contactando a soporte, sin penalidades por permanencia.',
-  },
-  {
-    q: '¿Puedo combinar Internet y Televisión?',
-    a: 'Sí. Puedes armar el paquete perfecto sumando Internet de fibra óptica y nuestros planes de Televisión Digital IPTV, y ahorrar al combinarlos.',
+    q: '¿Puedo cambiar de plan?',
+    a: 'Sí. Contáctanos por WhatsApp, por teléfono o en nuestra sede y te ayudamos con el cambio.',
   },
   {
     q: '¿Qué pasa si presento una falla en el servicio?',
-    a: 'Contamos con soporte humano 24/7. Repórtanos la novedad por WhatsApp o nuestra línea y un técnico te ayudará lo antes posible.',
+    a: 'Repórtanos la novedad por WhatsApp o a nuestra línea y te ayudaremos lo antes posible. Si necesitas dejar constancia, puedes radicar una PQRS desde este sitio.',
   },
 ];
 
@@ -95,7 +92,7 @@ export default function Faq({ faqs = DEFAULT_FAQS }) {
         <div className="mt-12 text-center">
           <p className="mb-4 text-sm font-bold text-gray-500">¿Aún tienes preguntas?</p>
           <a
-            href="https://wa.me/573004603927"
+            href={empresa.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-tevesat-primary px-8 py-4 font-black uppercase tracking-widest text-white shadow-xl shadow-tevesat-primary/30 transition-all duration-300 hover:scale-105 hover:bg-tevesat-primary-light active:scale-95"

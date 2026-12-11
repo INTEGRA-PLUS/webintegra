@@ -40,8 +40,8 @@ class ContactoController extends Controller
 
         // Ejemplo: Enviar email
         // Mail::send('emails.contacto', $validated, function($message) {
-        //     $message->to('info@velonet.co')
-        //             ->subject('Nuevo Contacto - AZ Soluciones');
+        //     $message->to('contactenos@belcom.net.co')
+        //             ->subject('Nuevo Contacto - Belcom it');
         // });
 
         return response()->json([

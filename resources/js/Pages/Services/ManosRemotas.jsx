@@ -1,6 +1,7 @@
 import React from 'react';
 import ServiceLayout from '../../Layouts/ServiceLayout';
 import { Settings, Cpu, Globe, Server, Monitor, Shield } from 'lucide-react';
+import empresa from '../../config/empresa';
 
 export default function ManosRemotas() {
   const items = [
@@ -77,7 +78,7 @@ export default function ManosRemotas() {
                 Nuestros técnicos están listos para intervenir de forma remota o presencial según la necesidad de su infraestructura. Optimizamos sus tiempos de respuesta y minimizamos el downtime.
               </p>
               <a 
-                href="https://wa.me/573004603927" 
+                href={empresa.whatsappUrl} 
                 target="_blank" 
                 className="inline-block bg-white text-tevesat-primary px-10 py-4 rounded-2xl font-black uppercase tracking-widest hover:bg-gray-100 transition-colors shadow-2xl"
               >

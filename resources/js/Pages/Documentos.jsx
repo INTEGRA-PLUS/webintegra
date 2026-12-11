@@ -6,29 +6,29 @@ import Footer from '../Components/Home/Footer';
 
 /**
  * Documentos Page - Documentos regulatorios y formatos de la empresa (/documentos).
- * Los documentos de la empresa apuntan a public/docs/: mientras no se suba
- * el PDF de AZ Soluciones con ese nombre, el enlace responde 404.
- * Los que no tengan href (null) se muestran como "Próximamente".
+ * Los documentos de la empresa van en public/docs/ (o en el storage de Contabo).
+ * Mientras Belcom no entregue el PDF, el href queda en null y la tarjeta se
+ * muestra como "Próximamente" en lugar de un enlace roto.
  */
 export default function Documentos() {
   const companyDocs = [
-    { title: 'Contrato único de prestación de servicios', href: '/docs/contrato-unico-prestacion-servicios.pdf' },
-    { title: 'Carta de suspensión de contrato de servicios de internet', href: '/docs/carta-suspension-contrato-servicios-internet.pdf' },
-    { title: 'Formato de cesión de derechos', href: '/docs/formato-cesion-derechos.pdf' },
-    { title: 'Formato de solicitud de ampliación o cambio de plan', href: '/docs/formato-solicitud-ampliacion-cambio-plan.pdf' },
-    { title: 'Procedimiento de solicitudes y PQRS', href: '/docs/procedimiento-solicitudes-pqrs.pdf' },
-    { title: 'Política de neutralidad en internet', href: '/docs/politica-neutralidad-internet.pdf' },
-    { title: 'Autorización para el tratamiento de datos personales', href: '/docs/autorizacion-tratamiento-datos-personales.pdf' },
-    { title: 'Política de facturación, recaudo, suspensión y reconexión del servicio', href: '/docs/politica-facturacion-recaudo-suspension-reconexion-servicio.pdf' },
-    { title: 'Política de protección de datos personales', href: '/docs/politica-proteccion-datos-personales.pdf' },
-    { title: 'Guía de acuerdo de nivel de servicio (SLA)', href: '/docs/guia-acuerdo-nivel-servicio.pdf' },
-    { title: 'Protocolo de seguridad de la información', href: '/docs/protocolo-seguridad-informacion.pdf' },
-    { title: 'Sistema de políticas y gestión de seguridad de la información', href: '/docs/sistema-politicas-gestion-seguridad-informacion.pdf' },
-    { title: 'Acciones para la gestión de tráfico del usuario', href: '/docs/acciones-gestion-trafico-usuario.pdf' },
-    { title: 'Guía de seguridad en la red para usuarios', href: '/docs/guia-seguridad-red-usuarios.pdf' },
-    { title: 'Control parental', href: '/docs/control-parental.pdf' },
-    { title: 'Sistema de políticas y gestión de seguridad de la red', href: '/docs/sistema-politicas-gestion-seguridad-red.pdf' },
-    { title: 'Condiciones de calidad del servicio de internet', href: '/docs/condiciones-calidad-servicio-internet.pdf' },
+    { title: 'Contrato único de prestación de servicios', href: null },
+    { title: 'Carta de suspensión de contrato de servicios de internet', href: null },
+    { title: 'Formato de cesión de derechos', href: null },
+    { title: 'Formato de solicitud de ampliación o cambio de plan', href: null },
+    { title: 'Procedimiento de solicitudes y PQRS', href: null },
+    { title: 'Política de neutralidad en internet', href: null },
+    { title: 'Autorización para el tratamiento de datos personales', href: null },
+    { title: 'Política de facturación, recaudo, suspensión y reconexión del servicio', href: null },
+    { title: 'Política de protección de datos personales', href: null },
+    { title: 'Guía de acuerdo de nivel de servicio (SLA)', href: null },
+    { title: 'Protocolo de seguridad de la información', href: null },
+    { title: 'Sistema de políticas y gestión de seguridad de la información', href: null },
+    { title: 'Acciones para la gestión de tráfico del usuario', href: null },
+    { title: 'Guía de seguridad en la red para usuarios', href: null },
+    { title: 'Control parental', href: null },
+    { title: 'Sistema de políticas y gestión de seguridad de la red', href: null },
+    { title: 'Condiciones de calidad del servicio de internet', href: null },
   ];
 
   const laws = [

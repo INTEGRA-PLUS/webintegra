@@ -5,10 +5,12 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title inertia>{{ config('app.name', 'AZ Soluciones') }}</title>
+        <title inertia>{{ config('app.name', 'Belcom it') }}</title>
 
         <!-- Favicon -->
-        <link rel="icon" type="image/png" href="/images/empresa/logo.png">
+        <link rel="icon" type="image/png" href="/images/empresa/favicon.png">
+        <meta name="description" content="Belcom it: internet para hogares, fincas y empresas de zonas rurales de Cundinamarca y Tolima.">
+        <meta name="theme-color" content="#1e4f63">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">

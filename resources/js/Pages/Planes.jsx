@@ -7,28 +7,28 @@ import PlanCard from '../Components/Plans/PlanCard';
 import { PLAN_GROUPS, WHATSAPP_URL } from '../Components/Plans/data/plans';
 
 const INCLUDED = [
-  { icon: Wifi, title: 'Fibra Óptica', text: 'Conexión 100% fibra hasta tu casa.' },
-  { icon: ShieldCheck, title: 'Instalación gratis', text: 'Sin costos ocultos de activación.' },
-  { icon: Headphones, title: 'Soporte 24/7', text: 'Atención humana cuando la necesites.' },
-  { icon: Zap, title: 'Sin cláusulas', text: 'Permanencia flexible, tú decides.' },
+  { icon: Wifi, title: 'Cobertura rural', text: 'Llegamos a hogares, fincas y negocios fuera del casco urbano.' },
+  { icon: ShieldCheck, title: 'Precios claros', text: 'Tarifa mensual fija; los precios publicados no incluyen IVA.' },
+  { icon: Headphones, title: 'Atención directa', text: 'Por WhatsApp, teléfono o en nuestra sede de Pandi.' },
+  { icon: Zap, title: 'Prueba tu velocidad', text: 'Mide tu conexión cuando quieras con nuestro test.' },
 ];
 
 const FAQS = [
   {
-    q: '¿La instalación tiene algún costo?',
-    a: 'No. La instalación y activación de tu servicio de fibra óptica es totalmente gratis en zonas con cobertura.',
+    q: '¿En qué municipios tienen servicio?',
+    a: 'Prestamos el servicio en Pandi, Chinauta, San Bernardo, Cabrera e Icononzo. Escríbenos con tu vereda o dirección y verificamos la cobertura.',
   },
   {
-    q: '¿Cuánto tarda la instalación?',
-    a: 'En la mayoría de los casos instalamos en menos de 48 horas hábiles después de verificar la cobertura en tu dirección.',
+    q: '¿Los precios incluyen IVA?',
+    a: 'No. Los precios publicados están en pesos colombianos y no incluyen IVA.',
   },
   {
     q: '¿Puedo cambiar de plan más adelante?',
-    a: 'Claro. Puedes subir o bajar de plan cuando quieras contactando a nuestro equipo de soporte, sin penalidades.',
+    a: 'Sí. Contáctanos por WhatsApp o en nuestra sede y te ayudamos con el cambio de plan.',
   },
   {
-    q: '¿Qué pasa si no hay fibra en mi zona?',
-    a: 'Contamos con planes de radio enlace inalámbrico de alto rendimiento para zonas rurales donde la fibra aún no llega.',
+    q: '¿Cómo reporto una falla?',
+    a: 'Escríbenos por WhatsApp o llámanos. Si necesitas dejar constancia, también puedes radicar una PQRS desde este sitio.',
   },
 ];
 
@@ -55,7 +55,7 @@ function FaqItem({ faq, isOpen, onToggle }) {
 }
 
 export default function Planes() {
-  const [activeTab, setActiveTab] = useState('hogar');
+  const [activeTab, setActiveTab] = useState(Object.keys(PLAN_GROUPS)[0]);
   const [openFaq, setOpenFaq] = useState(0);
 
   const tabs = Object.keys(PLAN_GROUPS);
@@ -88,7 +88,7 @@ export default function Planes() {
             Planes diseñados <span className="text-tevesat-primary italic">para ti</span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg font-medium leading-relaxed text-gray-500">
-            Velocidad de fibra óptica, instalación sin costo y soporte que nunca te deja solo.
+            Internet para hogares, fincas y negocios rurales, con atención cercana. Precios sin IVA.
             Encuentra el plan perfecto para tu hogar o tu empresa.
           </p>
         </div>
@@ -97,7 +97,8 @@ export default function Planes() {
       {/* Tabs + grid de planes */}
       <section className="relative bg-white px-4 pb-24 md:px-8">
         <div className="mx-auto max-w-7xl">
-          {/* Tabs */}
+          {/* Tabs (solo si hay más de una categoría) */}
+          {tabs.length > 1 && (
           <div className="mb-14 flex justify-center">
             <div className="inline-flex gap-1 rounded-2xl border border-gray-100 bg-gray-50 p-1.5">
               {tabs.map((key) => (
@@ -116,9 +117,10 @@ export default function Planes() {
               ))}
             </div>
           </div>
+          )}
 
           {/* Grid */}
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:items-center">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:items-center">
             {activePlans.map((plan) => (
               <PlanCard key={`${activeTab}-${plan.name}`} plan={plan} />
             ))}
@@ -178,7 +180,7 @@ export default function Planes() {
       {/* CTA final */}
       <section className="bg-white px-4 pb-24 md:px-8">
         <div className="mx-auto max-w-5xl">
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-tevesat-primary to-tevesat-primary-light p-10 text-center shadow-[0_40px_90px_-30px_rgba(22,71,96,0.5)] md:p-16">
+          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-tevesat-primary to-tevesat-primary-light p-10 text-center shadow-[0_40px_90px_-30px_rgba(30,79,99,0.5)] md:p-16">
             <div className="pointer-events-none absolute -top-1/2 -left-1/2 h-full w-full rounded-full bg-white/10 blur-[100px]" />
             <div className="relative z-10">
               <h2 className="text-3xl font-black leading-tight tracking-tight text-white md:text-4xl">

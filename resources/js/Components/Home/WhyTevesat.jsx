@@ -1,24 +1,26 @@
 import React from 'react';
-import { Zap, Shield, Headphones, ArrowRightLeft } from 'lucide-react';
+import { Zap, Shield, Headphones, ArrowRightLeft, Wifi } from 'lucide-react';
+import empresa from '../../config/empresa';
+import { HOME_PLANS } from '../Plans/data/plans';
 
 export default function WhyTevesat() {
   const features = [
     {
       icon: Zap,
-      title: 'Velocidad Imbatible',
-      description: 'Conéctate al instante con nuestra fibra óptica ultrarrápida.',
+      title: 'Conectividad Rural',
+      description: 'Llevamos internet a veredas, fincas y zonas dispersas.',
       filled: true,
     },
     {
       icon: Shield,
-      title: 'Confiabilidad Garantizada',
-      description: 'Navega tranquilo con un servicio estable y avanzado.',
+      title: 'Servicio Estable',
+      description: 'Navega tranquilo con un servicio de calidad y con respaldo.',
       filled: false,
     },
     {
       icon: Headphones,
-      title: 'Atención al Cliente',
-      description: 'Soporte dedicado, siempre disponible para ti.',
+      title: 'Atención Cercana',
+      description: 'Por WhatsApp, teléfono y en nuestra sede de Pandi.',
       filled: true,
     },
     {
@@ -44,10 +46,10 @@ export default function WhyTevesat() {
               <span className="text-[10px] font-black uppercase tracking-[0.3em] text-tevesat-primary">Beneficios {import.meta.env.VITE_NOMBRE_EMPRESA}</span>
             </div>
             <h2 className="mb-8 text-4xl font-black leading-[1.1] tracking-tight text-tevesat-tertiary-dark md:text-5xl">
-              Seguridad y <span className="text-tevesat-primary">respaldo</span> para tu vida
+              Internet que <span className="text-tevesat-primary">acerca el mundo</span> al campo
             </h2>
             <p className="max-w-xl border-l-4 border-tevesat-primary/30 pl-6 text-lg font-medium italic leading-relaxed text-gray-500">
-              En <span className="text-tevesat-tertiary-dark">{import.meta.env.VITE_NOMBRE_EMPRESA}</span> somos tu mejor aliado. Brindamos la protección y el respaldo tecnológico que tu familia y empresa necesitan para estar siempre tranquilos.
+              En <span className="text-tevesat-tertiary-dark">{import.meta.env.VITE_NOMBRE_EMPRESA}</span> conectamos familias y negocios de zonas rurales y dispersas, aportando a la inclusión digital y al desarrollo de las regiones.
             </p>
           </div>
 
@@ -84,12 +86,12 @@ export default function WhyTevesat() {
 
             {/* Badge flotante */}
             <div className="absolute bottom-10 left-10 flex animate-bounce-slow items-center gap-4 rounded-3xl border border-gray-100 bg-white/90 p-6 shadow-2xl backdrop-blur-md">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-tevesat-primary text-xl font-black italic text-white">
-                100%
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-tevesat-primary text-white">
+                <Wifi size={24} strokeWidth={2.5} />
               </div>
               <div>
-                <p className="text-xs font-black uppercase tracking-widest text-gray-400">Tecnología</p>
-                <p className="text-lg font-black leading-none text-tevesat-tertiary-dark">FIBRA ÓPTICA</p>
+                <p className="text-xs font-black uppercase tracking-widest text-gray-400">Internet</p>
+                <p className="text-lg font-black leading-none text-tevesat-tertiary-dark">RURAL</p>
               </div>
             </div>
           </div>
@@ -104,18 +106,18 @@ export default function WhyTevesat() {
 
           <div className="relative z-10 grid grid-cols-1 gap-12 divide-y divide-gray-100 md:grid-cols-3 md:divide-y-0 md:divide-x">
             <div className="pb-12 text-center md:pb-0">
-              <p className="mb-4 text-6xl font-black tracking-tighter text-tevesat-primary md:text-7xl">+1K</p>
-              <p className="mt-2 text-[10px] font-black uppercase tracking-[0.4em] text-gray-400">Usuarios Activos</p>
+              <p className="mb-4 text-6xl font-black tracking-tighter text-tevesat-primary md:text-7xl">{empresa.municipios.length}</p>
+              <p className="mt-2 text-[10px] font-black uppercase tracking-[0.4em] text-gray-400">Municipios con cobertura</p>
             </div>
 
             <div className="py-12 text-center md:px-12 md:py-0">
-              <p className="mb-4 text-6xl font-black tracking-tighter text-tevesat-tertiary-dark md:text-7xl">99.9%</p>
-              <p className="mt-2 text-[10px] font-black uppercase tracking-[0.4em] text-gray-400">Disponibilidad Real</p>
+              <p className="mb-4 text-6xl font-black tracking-tighter text-tevesat-tertiary-dark md:text-7xl">2</p>
+              <p className="mt-2 text-[10px] font-black uppercase tracking-[0.4em] text-gray-400">Departamentos: Cundinamarca y Tolima</p>
             </div>
 
             <div className="pt-12 text-center md:pt-0">
-              <p className="mb-4 text-6xl font-black tracking-tighter text-tevesat-tertiary-dark md:text-7xl">24/7</p>
-              <p className="mt-2 text-[10px] font-black uppercase tracking-[0.4em] text-gray-400">Soporte Humano</p>
+              <p className="mb-4 text-6xl font-black tracking-tighter text-tevesat-tertiary-dark md:text-7xl">{HOME_PLANS.length}</p>
+              <p className="mt-2 text-[10px] font-black uppercase tracking-[0.4em] text-gray-400">Planes de internet</p>
             </div>
           </div>
         </div>
