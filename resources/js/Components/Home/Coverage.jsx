@@ -8,9 +8,9 @@ import empresa, { waLink } from '../../config/empresa';
  * Coverage - Esquema interactivo de cobertura.
  *
  * Proyecta las coordenadas de cada municipio (config/empresa.js) en un SVG y
- * une cada uno con la sede, con un flujo animado por las líneas. Al pasar el
- * mouse o tocar un municipio (en el mapa o en la lista) se resalta y aparece
- * el botón para consultar cobertura por WhatsApp. Es un esquema, no un mapa
+ * une cada uno con la sede, con un flujo animado por las líneas. Al hacer clic
+ * en un municipio (en el mapa o en la lista) se selecciona y el botón consulta
+ * la cobertura de ese municipio por WhatsApp. Es un esquema, no un mapa
  * a escala.
  */
 const W = 440;
@@ -62,8 +62,7 @@ export default function Coverage() {
                   <li key={n.nombre}>
                     <button
                       type="button"
-                      onMouseEnter={() => setActive(n.nombre)}
-                      onFocus={() => setActive(n.nombre)}
+                      aria-pressed={on}
                       onClick={() => setActive(n.nombre)}
                       className={`flex w-full items-center justify-between rounded-2xl border px-5 py-4 text-left transition-all ${
                         on
@@ -136,7 +135,6 @@ export default function Coverage() {
                   <g
                     key={n.nombre}
                     className="cursor-pointer"
-                    onMouseEnter={() => setActive(n.nombre)}
                     onClick={() => setActive(n.nombre)}
                   >
                     <circle cx={n.x} cy={n.y} r={on ? 22 : 16} fill="rgba(95,208,226,0.12)" className="transition-all duration-300">
