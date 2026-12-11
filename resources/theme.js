@@ -19,4 +19,8 @@ export default {
     // Variantes calibradas para tener excelentes contrastes (Modo oscuro sofisticado)
     COLOR_PRINCIPAL_LIGHT: "#2f6479", // Azul medio para hovers y brillos
     COLOR_TERCIARIO_DARK: "#12323f",  // Azul petróleo profundo para textos y fondos oscuros
+
+    // Diseño tecnológico (home oscuro, globo y partículas)
+    COLOR_TINTA: "#061a22",   // Fondo casi negro con matiz petróleo
+    COLOR_BRILLO: "#5fd0e2",  // Cian del logo aclarado: brillos, puntos y texto sobre fondo oscuro (11:1)
 };

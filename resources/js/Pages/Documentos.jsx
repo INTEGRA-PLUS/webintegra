@@ -3,6 +3,7 @@ import { Head } from '@inertiajs/react';
 import { FileText, Download, ExternalLink, Clock, Landmark } from 'lucide-react';
 import Navbar from '../Components/Home/Navbar';
 import Footer from '../Components/Home/Footer';
+import PageHeader from '../Components/Home/PageHeader';
 
 /**
  * Documentos Page - Documentos regulatorios y formatos de la empresa (/documentos).
@@ -74,33 +75,12 @@ export default function Documentos() {
       <Head title="Documentos" />
       <Navbar />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-white px-4 pt-40 pb-16 md:px-8">
-        <div className="pointer-events-none absolute -top-32 -right-24 h-96 w-96 rounded-full bg-tevesat-primary/10 blur-[130px]" />
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.4]"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 1px 1px, rgba(0,0,0,0.04) 1px, transparent 0)',
-            backgroundSize: '34px 34px',
-          }}
-        />
-        <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-tevesat-primary/20 bg-tevesat-primary/5 px-5 py-2">
-            <FileText size={16} className="text-tevesat-primary" />
-            <span className="text-xs font-black uppercase tracking-[0.3em] text-tevesat-primary">
-              Centro de Documentación
-            </span>
-          </div>
-          <h1 className="text-4xl font-black leading-[1.05] tracking-tight text-tevesat-tertiary-dark md:text-6xl">
-            <span className="italic text-tevesat-primary">Documentos</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-lg font-medium leading-relaxed text-gray-500">
-            Contratos, formatos, políticas y la normativa TIC que rige la prestación
-            de nuestros servicios.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        icon={FileText}
+        eyebrow="Centro de documentación"
+        title={<>Documentos</>}
+        text="Contratos, formatos, políticas y la normativa TIC que rige la prestación de nuestros servicios."
+      />
 
       {/* Documentos y formatos de la empresa */}
       <section className="bg-white px-4 pb-24 md:px-8">

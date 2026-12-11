@@ -1,16 +1,24 @@
 import React, { useState } from 'react';
 import { Head } from '@inertiajs/react';
-import { Wifi, ShieldCheck, Headphones, Zap, Plus, Minus } from 'lucide-react';
+import { Wifi, ReceiptText, Headphones, Gauge, Plus, Zap } from 'lucide-react';
 import Navbar from '../Components/Home/Navbar';
 import Footer from '../Components/Home/Footer';
+import PageHeader from '../Components/Home/PageHeader';
+import SectionTitle from '../Components/Home/SectionTitle';
+import FinalCta from '../Components/Home/FinalCta';
+import Reveal from '../Components/Fx/Reveal';
 import PlanCard from '../Components/Plans/PlanCard';
-import { PLAN_GROUPS, WHATSAPP_URL } from '../Components/Plans/data/plans';
+import { PLAN_GROUPS } from '../Components/Plans/data/plans';
 
+/**
+ * Planes - Página completa de planes (/planes).
+ * Si plans.js tiene más de una categoría, aparecen pestañas.
+ */
 const INCLUDED = [
   { icon: Wifi, title: 'Cobertura rural', text: 'Llegamos a hogares, fincas y negocios fuera del casco urbano.' },
-  { icon: ShieldCheck, title: 'Precios claros', text: 'Tarifa mensual fija; los precios publicados no incluyen IVA.' },
+  { icon: ReceiptText, title: 'Precios claros', text: 'Tarifa mensual fija; los precios publicados no incluyen IVA.' },
   { icon: Headphones, title: 'Atención directa', text: 'Por WhatsApp, teléfono o en nuestra sede de Pandi.' },
-  { icon: Zap, title: 'Prueba tu velocidad', text: 'Mide tu conexión cuando quieras con nuestro test.' },
+  { icon: Gauge, title: 'Mide tu velocidad', text: 'Comprueba tu conexión cuando quieras con nuestro test.' },
 ];
 
 const FAQS = [
@@ -32,176 +40,103 @@ const FAQS = [
   },
 ];
 
-function FaqItem({ faq, isOpen, onToggle }) {
-  return (
-    <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
-      <button
-        type="button"
-        onClick={onToggle}
-        className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
-      >
-        <span className="font-black text-tevesat-tertiary-dark">{faq.q}</span>
-        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-tevesat-primary/10 text-tevesat-primary">
-          {isOpen ? <Minus size={16} strokeWidth={3} /> : <Plus size={16} strokeWidth={3} />}
-        </span>
-      </button>
-      {isOpen && (
-        <div className="px-6 pb-6 text-sm font-medium leading-relaxed text-gray-500 animate-[fadeIn_0.3s_ease]">
-          {faq.a}
-        </div>
-      )}
-    </div>
-  );
-}
-
 export default function Planes() {
-  const [activeTab, setActiveTab] = useState(Object.keys(PLAN_GROUPS)[0]);
-  const [openFaq, setOpenFaq] = useState(0);
-
   const tabs = Object.keys(PLAN_GROUPS);
-  const activePlans = PLAN_GROUPS[activeTab].plans;
+  const [activeTab, setActiveTab] = useState(tabs[0]);
+  const [openFaq, setOpenFaq] = useState(0);
+  const plans = PLAN_GROUPS[activeTab].plans;
+  const maxSpeed = Math.max(...plans.map((p) => Number(p.speed)));
 
   return (
     <div className="min-h-screen bg-white">
       <Head title="Planes" />
       <Navbar />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-white px-4 pt-40 pb-16 md:px-8">
-        <div className="pointer-events-none absolute -top-32 -right-24 h-96 w-96 rounded-full bg-tevesat-primary/10 blur-[130px]" />
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.4]"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 1px 1px, rgba(0,0,0,0.04) 1px, transparent 0)',
-            backgroundSize: '34px 34px',
-          }}
-        />
-        <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-tevesat-primary/20 bg-tevesat-primary/5 px-5 py-2">
-            <Zap size={16} className="text-tevesat-primary" />
-            <span className="text-xs font-black uppercase tracking-[0.3em] text-tevesat-primary">
-              Nuestros Planes
-            </span>
-          </div>
-          <h1 className="text-5xl font-black leading-[1.02] tracking-tight text-tevesat-tertiary-dark md:text-7xl">
-            Planes diseñados <span className="text-tevesat-primary italic">para ti</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg font-medium leading-relaxed text-gray-500">
-            Internet para hogares, fincas y negocios rurales, con atención cercana. Precios sin IVA.
-            Encuentra el plan perfecto para tu hogar o tu empresa.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        icon={Zap}
+        eyebrow="Planes de internet"
+        title={<>Elige tu <span className="text-gradient-brand">velocidad</span></>}
+        text="Internet para hogares, fincas y negocios rurales. Precios mensuales en pesos colombianos, sin IVA."
+      />
 
-      {/* Tabs + grid de planes */}
-      <section className="relative bg-white px-4 pb-24 md:px-8">
-        <div className="mx-auto max-w-7xl">
-          {/* Tabs (solo si hay más de una categoría) */}
+      <section className="relative -mt-10 px-5 pb-24 sm:px-8">
+        <div className="mx-auto max-w-6xl">
           {tabs.length > 1 && (
-          <div className="mb-14 flex justify-center">
-            <div className="inline-flex gap-1 rounded-2xl border border-gray-100 bg-gray-50 p-1.5">
-              {tabs.map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setActiveTab(key)}
-                  className={`rounded-xl px-8 py-3 text-sm font-black uppercase tracking-widest transition-all duration-300 ${
-                    activeTab === key
-                      ? 'bg-tevesat-primary text-white shadow-lg shadow-tevesat-primary/30'
-                      : 'text-gray-500 hover:text-tevesat-primary'
-                  }`}
-                >
-                  {PLAN_GROUPS[key].label}
-                </button>
-              ))}
+            <div className="mb-10 flex justify-center">
+              <div className="inline-flex gap-1 rounded-2xl border border-gray-200 bg-white p-1.5 shadow-sm">
+                {tabs.map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setActiveTab(key)}
+                    className={`rounded-xl px-6 py-2.5 text-sm font-semibold transition-colors ${
+                      activeTab === key ? 'bg-tevesat-ink text-white' : 'text-gray-500 hover:text-tevesat-ink'
+                    }`}
+                  >
+                    {PLAN_GROUPS[key].label}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
           )}
 
-          {/* Grid */}
-          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:items-center">
-            {activePlans.map((plan) => (
-              <PlanCard key={`${activeTab}-${plan.name}`} plan={plan} />
+          <div className="grid gap-6 md:grid-cols-3">
+            {plans.map((plan, i) => (
+              <Reveal key={`${activeTab}-${plan.name}`} delay={i * 120}>
+                <PlanCard plan={plan} maxSpeed={maxSpeed} />
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Todo incluye */}
-      <section className="bg-gray-50 px-4 py-24 md:px-8">
+      {/* Todos los planes incluyen */}
+      <section className="bg-gray-50 px-5 py-24 sm:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-16 text-center">
-            <h2 className="text-3xl font-black tracking-tight text-tevesat-tertiary-dark md:text-4xl">
-              Todos los planes <span className="text-tevesat-primary italic">incluyen</span>
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {INCLUDED.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-3xl border border-gray-100 bg-white p-8 text-center shadow-[0_30px_70px_-30px_rgba(0,0,0,0.2)] transition-all duration-500 hover:-translate-y-2"
-              >
-                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-tevesat-primary text-white shadow-lg shadow-tevesat-primary/20">
-                  <item.icon size={28} strokeWidth={2.4} />
+          <SectionTitle center eyebrow="Todos los planes" title={<>Lo que <span className="text-tevesat-primary">siempre</span> tienes</>} />
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {INCLUDED.map((item, i) => (
+              <Reveal key={item.title} delay={i * 100} className="rounded-3xl border border-gray-200 bg-white p-7">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tevesat-ink text-tevesat-glow">
+                  <item.icon size={22} strokeWidth={1.8} />
                 </div>
-                <h3 className="mb-2 text-lg font-black text-tevesat-tertiary-dark">{item.title}</h3>
-                <p className="text-sm font-medium text-gray-500">{item.text}</p>
-              </div>
+                <h3 className="mt-6 text-lg font-semibold text-tevesat-ink">{item.title}</h3>
+                <p className="mt-2 text-gray-500">{item.text}</p>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="bg-white px-4 py-24 md:px-8">
+      {/* Preguntas */}
+      <section className="bg-white px-5 py-24 sm:px-8">
         <div className="mx-auto max-w-3xl">
-          <div className="mb-12 text-center">
-            <span className="text-xs font-black uppercase tracking-[0.3em] text-tevesat-primary">
-              Preguntas Frecuentes
-            </span>
-            <h2 className="mt-4 text-3xl font-black tracking-tight text-tevesat-tertiary-dark md:text-4xl">
-              Resolvemos tus dudas
-            </h2>
-          </div>
-          <div className="space-y-4">
-            {FAQS.map((faq, idx) => (
-              <FaqItem
-                key={faq.q}
-                faq={faq}
-                isOpen={openFaq === idx}
-                onToggle={() => setOpenFaq(openFaq === idx ? -1 : idx)}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA final */}
-      <section className="bg-white px-4 pb-24 md:px-8">
-        <div className="mx-auto max-w-5xl">
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-tevesat-primary to-tevesat-primary-light p-10 text-center shadow-[0_40px_90px_-30px_rgba(30,79,99,0.5)] md:p-16">
-            <div className="pointer-events-none absolute -top-1/2 -left-1/2 h-full w-full rounded-full bg-white/10 blur-[100px]" />
-            <div className="relative z-10">
-              <h2 className="text-3xl font-black leading-tight tracking-tight text-white md:text-4xl">
-                ¿No sabes cuál elegir?
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-lg font-medium text-white/90">
-                Cuéntanos qué necesitas y un asesor te ayudará a encontrar el plan ideal en minutos.
-              </p>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-10 py-5 font-black uppercase tracking-widest text-tevesat-primary shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
-              >
-                Hablar con un asesor
-              </a>
-            </div>
+          <SectionTitle center eyebrow="Preguntas frecuentes" title="Sobre los planes" />
+          <div className="mt-12 space-y-3">
+            {FAQS.map((faq, i) => {
+              const isOpen = openFaq === i;
+              return (
+                <div key={faq.q} className={`rounded-2xl border transition-colors ${isOpen ? 'border-tevesat-primary/30' : 'border-gray-200'}`}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : i)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left"
+                  >
+                    <span className="font-semibold text-tevesat-ink">{faq.q}</span>
+                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${isOpen ? 'rotate-45 bg-tevesat-ink text-tevesat-glow' : 'bg-gray-100 text-tevesat-primary'}`}>
+                      <Plus size={16} strokeWidth={2.5} />
+                    </span>
+                  </button>
+                  {isOpen && <p className="px-6 pb-6 leading-relaxed text-gray-500">{faq.a}</p>}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
+      <FinalCta />
       <Footer />
     </div>
   );

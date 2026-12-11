@@ -3,6 +3,7 @@ import { Head } from '@inertiajs/react';
 import { MessageSquareWarning, Clock, ShieldCheck } from 'lucide-react';
 import Navbar from '../Components/Home/Navbar';
 import Footer from '../Components/Home/Footer';
+import PageHeader from '../Components/Home/PageHeader';
 import PqrsForm from '../Components/Pqrs/PqrsForm';
 
 /**
@@ -12,7 +13,7 @@ export default function Pqrs() {
   const notes = [
     { icon: Clock, title: 'Respuesta oportuna', text: 'Atendemos tu solicitud dentro de los términos de ley.' },
     { icon: ShieldCheck, title: 'Datos protegidos', text: 'Tu información se trata con total confidencialidad.' },
-    { icon: MessageSquareWarning, title: 'Seguimiento', text: 'Te notificamos por correo el estado de tu caso.' },
+    { icon: MessageSquareWarning, title: 'Por WhatsApp', text: 'Tu solicitud llega directo a nuestro WhatsApp de atención.' },
   ];
 
   return (
@@ -20,36 +21,12 @@ export default function Pqrs() {
       <Head title="PQRS" />
       <Navbar />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-white px-4 pt-40 pb-16 md:px-8">
-        <div className="pointer-events-none absolute -top-32 -right-24 h-96 w-96 rounded-full bg-tevesat-primary/10 blur-[130px]" />
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.4]"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 1px 1px, rgba(0,0,0,0.04) 1px, transparent 0)',
-            backgroundSize: '34px 34px',
-          }}
-        />
-        <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-tevesat-primary/20 bg-tevesat-primary/5 px-5 py-2">
-            <MessageSquareWarning size={16} className="text-tevesat-primary" />
-            <span className="text-xs font-black uppercase tracking-[0.3em] text-tevesat-primary">
-              Atención al Cliente
-            </span>
-          </div>
-          <h1 className="text-4xl font-black leading-[1.05] tracking-tight text-tevesat-tertiary-dark md:text-6xl">
-            <span className="italic text-tevesat-primary">PQRS</span>
-          </h1>
-          <p className="mx-auto mt-3 text-sm font-black uppercase tracking-[0.2em] text-gray-400">
-            Peticiones · Quejas · Reclamos · Sugerencias
-          </p>
-          <p className="mx-auto mt-5 max-w-xl text-lg font-medium leading-relaxed text-gray-500">
-            Tu opinión nos ayuda a mejorar. Cuéntanos tu solicitud y la atenderemos con la
-            atención que mereces.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        icon={MessageSquareWarning}
+        eyebrow="Atención al usuario"
+        title={<>PQRS</>}
+        text="Peticiones, quejas, reclamos y sugerencias. Cuéntanos tu solicitud y la atenderemos."
+      />
 
       {/* Formulario + notas */}
       <section className="bg-white px-4 pb-24 md:px-8">

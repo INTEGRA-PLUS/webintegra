@@ -3,6 +3,7 @@ import { Head } from '@inertiajs/react';
 import { Scale, ExternalLink } from 'lucide-react';
 import Navbar from '../Components/Home/Navbar';
 import Footer from '../Components/Home/Footer';
+import PageHeader from '../Components/Home/PageHeader';
 
 /**
  * Normatividad Page - Información regulatoria del sector TIC (/normatividad).
@@ -52,33 +53,12 @@ export default function Normatividad() {
       <Head title="Normatividad" />
       <Navbar />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-white px-4 pt-40 pb-16 md:px-8">
-        <div className="pointer-events-none absolute -top-32 -right-24 h-96 w-96 rounded-full bg-tevesat-primary/10 blur-[130px]" />
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.4]"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 1px 1px, rgba(0,0,0,0.04) 1px, transparent 0)',
-            backgroundSize: '34px 34px',
-          }}
-        />
-        <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-tevesat-primary/20 bg-tevesat-primary/5 px-5 py-2">
-            <Scale size={16} className="text-tevesat-primary" />
-            <span className="text-xs font-black uppercase tracking-[0.3em] text-tevesat-primary">
-              Marco Regulatorio
-            </span>
-          </div>
-          <h1 className="text-4xl font-black leading-[1.05] tracking-tight text-tevesat-tertiary-dark md:text-6xl">
-            <span className="italic text-tevesat-primary">Normatividad</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-lg font-medium leading-relaxed text-gray-500">
-            Campañas, canales de denuncia y entidades de regulación y control del
-            sector TIC en Colombia.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        icon={Scale}
+        eyebrow="Marco regulatorio"
+        title={<>Normatividad</>}
+        text="Campañas, canales de denuncia y entidades de regulación y control del sector TIC en Colombia."
+      />
 
       {/* Tarjetas informativas */}
       <section className="bg-white px-4 pb-24 md:px-8">

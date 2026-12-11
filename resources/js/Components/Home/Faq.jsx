@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import { Plus, Minus, HelpCircle, MessageCircle } from 'lucide-react';
-import empresa from '../../config/empresa';
+import { Plus, MessageCircle } from 'lucide-react';
+import SectionTitle from './SectionTitle';
+import Reveal from '../Fx/Reveal';
+import empresa, { waLink } from '../../config/empresa';
 
 /**
- * Faq - Sección de Preguntas Frecuentes con acordeón interactivo.
- * Tema claro/blanco. Datos por defecto pensados para un ISP (internet).
+ * Faq - Preguntas frecuentes en acordeón (una abierta a la vez).
+ * Solo información confirmada por Belcom: no prometer tiempos, gratuidades
+ * ni soporte 24/7 sin que la empresa lo confirme.
  */
-
-const DEFAULT_FAQS = [
+const FAQS = [
   {
     q: '¿Cómo sé si tengo cobertura en mi zona?',
     a: `Prestamos el servicio en ${empresa.municipios.join(', ')}. Escríbenos por WhatsApp con tu vereda o dirección y verificamos la disponibilidad en tu sector.`,
@@ -25,81 +27,62 @@ const DEFAULT_FAQS = [
     a: 'Sí. Contáctanos por WhatsApp, por teléfono o en nuestra sede y te ayudamos con el cambio.',
   },
   {
-    q: '¿Qué pasa si presento una falla en el servicio?',
+    q: '¿Qué hago si presento una falla en el servicio?',
     a: 'Repórtanos la novedad por WhatsApp o a nuestra línea y te ayudaremos lo antes posible. Si necesitas dejar constancia, puedes radicar una PQRS desde este sitio.',
   },
 ];
 
-function FaqItem({ faq, isOpen, onToggle }) {
-  return (
-    <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md">
-      <button
-        type="button"
-        onClick={onToggle}
-        className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
-      >
-        <span className="font-black text-tevesat-tertiary-dark">{faq.q}</span>
-        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-tevesat-primary/10 text-tevesat-primary">
-          {isOpen ? <Minus size={16} strokeWidth={3} /> : <Plus size={16} strokeWidth={3} />}
-        </span>
-      </button>
-      {isOpen && (
-        <div className="px-6 pb-6 text-sm font-medium leading-relaxed text-gray-500 animate-[fadeIn_0.3s_ease]">
-          {faq.a}
-        </div>
-      )}
-    </div>
-  );
-}
-
-export default function Faq({ faqs = DEFAULT_FAQS }) {
-  const [openIndex, setOpenIndex] = useState(0);
+export default function Faq() {
+  const [open, setOpen] = useState(0);
 
   return (
-    <section id="faq" className="relative overflow-hidden bg-gray-50 px-4 py-24 md:px-8 md:py-32">
-      <div className="pointer-events-none absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-tevesat-primary/5 blur-[130px]" />
-
-      <div className="relative z-10 mx-auto max-w-3xl">
-        {/* Encabezado */}
-        <div className="mb-14 text-center">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-tevesat-primary/20 bg-white px-5 py-2 shadow-sm">
-            <HelpCircle size={16} className="text-tevesat-primary" />
-            <span className="text-xs font-black uppercase tracking-[0.3em] text-tevesat-primary">
-              Preguntas Frecuentes
-            </span>
-          </div>
-          <h2 className="text-4xl font-black leading-[1.05] tracking-tight text-tevesat-tertiary-dark md:text-5xl">
-            Resolvemos tus <span className="italic text-tevesat-primary">dudas</span>
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg font-medium leading-relaxed text-gray-500">
-            Todo lo que necesitas saber antes de conectarte con nosotros.
-          </p>
+    <section className="bg-gray-50 px-5 py-24 sm:px-8 sm:py-32">
+      <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <SectionTitle
+            eyebrow="Preguntas frecuentes"
+            title={<>Lo que más nos <span className="text-tevesat-primary">preguntan</span></>}
+            text="¿No encuentras tu respuesta? Escríbenos y te atendemos directamente."
+          />
+          <Reveal delay={150}>
+            <a
+              href={waLink('Hola, tengo una pregunta sobre el servicio de internet.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-2xl bg-tevesat-ink px-6 py-4 font-bold text-white transition-colors hover:bg-tevesat-primary"
+            >
+              <MessageCircle size={18} />
+              Pregúntanos por WhatsApp
+            </a>
+          </Reveal>
         </div>
 
-        {/* Acordeón */}
-        <div className="space-y-4">
-          {faqs.map((faq, idx) => (
-            <FaqItem
-              key={faq.q}
-              faq={faq}
-              isOpen={openIndex === idx}
-              onToggle={() => setOpenIndex(openIndex === idx ? -1 : idx)}
-            />
-          ))}
-        </div>
-
-        {/* CTA de ayuda */}
-        <div className="mt-12 text-center">
-          <p className="mb-4 text-sm font-bold text-gray-500">¿Aún tienes preguntas?</p>
-          <a
-            href={empresa.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-tevesat-primary px-8 py-4 font-black uppercase tracking-widest text-white shadow-xl shadow-tevesat-primary/30 transition-all duration-300 hover:scale-105 hover:bg-tevesat-primary-light active:scale-95"
-          >
-            <MessageCircle size={20} />
-            Escríbenos por WhatsApp
-          </a>
+        <div className="space-y-3 lg:col-span-7">
+          {FAQS.map((faq, i) => {
+            const isOpen = open === i;
+            return (
+              <Reveal key={faq.q} delay={i * 60}>
+                <div className={`rounded-2xl border bg-white transition-colors ${isOpen ? 'border-tevesat-primary/30' : 'border-gray-200'}`}>
+                  <button
+                    type="button"
+                    onClick={() => setOpen(isOpen ? -1 : i)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left"
+                  >
+                    <span className="font-semibold text-tevesat-ink">{faq.q}</span>
+                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${isOpen ? 'rotate-45 bg-tevesat-ink text-tevesat-glow' : 'bg-gray-100 text-tevesat-primary'}`}>
+                      <Plus size={16} strokeWidth={2.5} />
+                    </span>
+                  </button>
+                  <div className={`grid transition-all duration-300 ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                    <p className="overflow-hidden px-6 text-gray-500">
+                      <span className="block pb-6 leading-relaxed">{faq.a}</span>
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

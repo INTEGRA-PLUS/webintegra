@@ -1,10 +1,18 @@
 /**
  * Datos de contacto y legales de la empresa.
  *
- * Única fuente para teléfono, WhatsApp, correo, dirección, NIT y redes:
- * los componentes importan de aquí en lugar de repetir los valores.
+ * Única fuente para teléfono, WhatsApp, correo, dirección, NIT, redes y
+ * cobertura: los componentes importan de aquí en lugar de repetir los valores.
  * El nombre comercial sigue en VITE_NOMBRE_EMPRESA (vite.config.js / .env).
  */
+const WHATSAPP_NUMERO = '573224852783';
+
+/** Enlace de WhatsApp con un mensaje ya escrito (el visitante solo pulsa Enviar). */
+export function waLink(mensaje) {
+  if (!mensaje) return `https://wa.me/${WHATSAPP_NUMERO}`;
+  return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
+}
+
 const empresa = {
   razonSocial: 'Grupo Belcom de Colombia S.A.S.',
   nit: '900994246-4',
@@ -13,11 +21,21 @@ const empresa = {
   telefono: '322 485 2783',
   telefonoHref: 'tel:+573224852783',
   whatsapp: '322 485 2783',
-  whatsappUrl: 'https://wa.me/573224852783',
+  whatsappUrl: waLink(),
   correo: 'contactenos@belcom.net.co',
 
   direccion: 'Avenida 3 # 1-45, Pandi, Cundinamarca',
-  municipios: ['Pandi', 'Chinauta', 'San Bernardo', 'Cabrera', 'Icononzo'],
+
+  // Cobertura. Coordenadas aproximadas de cada cabecera (lat, lon): se usan en
+  // el globo y en el esquema de cobertura, no como mapa exacto.
+  sede: { nombre: 'Pandi', lat: 4.1906, lon: -74.4872 },
+  cobertura: [
+    { nombre: 'Pandi', departamento: 'Cundinamarca', lat: 4.1906, lon: -74.4872, sede: true },
+    { nombre: 'Chinauta', departamento: 'Cundinamarca', lat: 4.2667, lon: -74.4667 },
+    { nombre: 'San Bernardo', departamento: 'Cundinamarca', lat: 4.1793, lon: -74.4229 },
+    { nombre: 'Cabrera', departamento: 'Cundinamarca', lat: 3.9856, lon: -74.4836 },
+    { nombre: 'Icononzo', departamento: 'Tolima', lat: 4.1773, lon: -74.5328 },
+  ],
 
   redes: {
     facebook: 'https://www.facebook.com/belcom.int/',
@@ -26,5 +44,8 @@ const empresa = {
     x: 'https://www.x.com/belcomit/',
   },
 };
+
+// Lista simple de nombres (textos como "Pandi, Chinauta, …").
+empresa.municipios = empresa.cobertura.map((m) => m.nombre);
 
 export default empresa;

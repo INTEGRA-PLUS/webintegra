@@ -22,6 +22,9 @@ export default {
           'primary-deep': themeColors.COLOR_PRINCIPAL_DEEP,
           // COLOR_ACENTO - Solo decorativo (puntos, degradados), nunca como texto.
           accent: themeColors.COLOR_ACENTO,
+          // Diseño tecnológico: fondo oscuro y brillo cian.
+          ink: themeColors.COLOR_TINTA,
+          glow: themeColors.COLOR_BRILLO,
         },
       },
       fontFamily: {
@@ -29,6 +32,15 @@ export default {
       },
       animation: {
         bounce: 'bounce 2s infinite',
+        marquee: 'marquee 40s linear infinite',
+        'ping-slow': 'ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite',
+        'spin-slow': 'spin 24s linear infinite',
+      },
+      keyframes: {
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
       },
     },
   },

@@ -1,9 +1,15 @@
 import React, { useState } from 'react';
 import { MessageSquareWarning, FileText, AlertCircle, Lightbulb, CheckCircle, Send } from 'lucide-react';
+import empresa, { waLink } from '../../config/empresa';
 
 /**
- * PqrsForm - Formulario interactivo de PQRS (Peticiones, Quejas, Reclamos y
- * Sugerencias). Validación en cliente y estado de éxito (envío simulado).
+ * PqrsForm - Formulario de PQRS (Peticiones, Quejas, Reclamos y Sugerencias).
+ *
+ * El sitio no tiene todavía un servicio que reciba la PQRS (correo o ERP), así
+ * que al enviar se abre WhatsApp de la empresa con la solicitud ya redactada:
+ * el usuario la envía y queda constancia en el chat. La pantalla final lo dice
+ * tal cual, sin dar por radicado algo que no llegó a ningún lado.
+ * Cuando exista un endpoint, reemplazar el bloque de WhatsApp en handleSubmit.
  */
 
 const TYPES = [
@@ -50,16 +56,19 @@ export default function PqrsForm() {
       return;
     }
     setError('');
-    setLoading(true);
-    try {
-      // Envío simulado (conectar a backend cuando esté disponible).
-      await new Promise((r) => setTimeout(r, 1000));
-      setSubmitted(true);
-    } catch {
-      setError('No pudimos enviar tu solicitud. Intenta nuevamente.');
-    } finally {
-      setLoading(false);
-    }
+    const tipo = TYPES.find((t) => t.value === form.tipo)?.label || 'Solicitud';
+    const texto = [
+      `PQRS – ${tipo}`,
+      `Nombre: ${form.nombre}`,
+      `Documento: ${form.documento}`,
+      `Correo: ${form.email}`,
+      `Teléfono: ${form.telefono}`,
+      `Asunto: ${form.asunto}`,
+      '',
+      form.mensaje,
+    ].join('\n');
+    window.open(waLink(texto), '_blank', 'noopener');
+    setSubmitted(true);
   };
 
   const inputClass =
@@ -73,12 +82,21 @@ export default function PqrsForm() {
           <CheckCircle size={40} className="text-tevesat-primary" />
         </div>
         <h3 className="text-2xl font-black uppercase tracking-tight text-tevesat-tertiary-dark">
-          ¡Solicitud recibida!
+          Último paso: envíala por WhatsApp
         </h3>
         <p className="mx-auto mt-3 max-w-md font-medium text-gray-500">
-          Hemos registrado tu {TYPES.find((t) => t.value === form.tipo)?.label.toLowerCase()}. Te
-          responderemos a tu correo dentro de los términos de ley.
+          Abrimos WhatsApp con tu {TYPES.find((t) => t.value === form.tipo)?.label.toLowerCase()} ya
+          escrita. Pulsa <strong>Enviar</strong> en el chat para radicarla. Si no se abrió, escríbenos
+          al {empresa.whatsapp} o a {empresa.correo}.
         </p>
+        <a
+          href={waLink(`PQRS – ${form.asunto}`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex rounded-2xl bg-tevesat-ink px-6 py-3 font-bold text-white hover:bg-tevesat-primary"
+        >
+          Abrir WhatsApp de nuevo
+        </a>
       </div>
     );
   }
@@ -208,7 +226,7 @@ export default function PqrsForm() {
           disabled={loading}
           className="flex w-full items-center justify-center gap-2 rounded-2xl bg-tevesat-primary py-5 text-xs font-black uppercase tracking-[0.2em] text-white shadow-xl shadow-tevesat-primary/30 transition-all duration-300 hover:bg-tevesat-primary-light disabled:opacity-50"
         >
-          {loading ? 'Enviando...' : 'Enviar solicitud'}
+          {loading ? 'Abriendo WhatsApp...' : 'Enviar por WhatsApp'}
           {!loading && <Send size={16} />}
         </button>
 

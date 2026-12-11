@@ -38,6 +38,38 @@ body {
   color: theme('colors.tevesat.tertiary');
 }
 
+/* Revelado al hacer scroll (componente Reveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Rejilla tecnológica sutil para fondos oscuros */
+.bg-grid-dark {
+  background-image:
+    linear-gradient(rgba(95, 208, 226, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(95, 208, 226, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Texto con degradado de marca */
+.text-gradient-brand {
+  background: linear-gradient(100deg, #ffffff 10%, theme('colors.tevesat.glow') 60%, #2f8fa6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-marquee, .animate-ping-slow, .animate-spin-slow, .animate-bounce-slow { animation: none; }
+}
+
 /* Animations & Utils */
 @keyframes pulse-orange {
   0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(30, 79, 99, 0.4); }
