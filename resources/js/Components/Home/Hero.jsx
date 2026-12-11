@@ -82,9 +82,6 @@ export default function Hero() {
           <div className="absolute inset-[12%] rounded-full bg-tevesat-glow/10 blur-3xl" />
           <div className="absolute inset-[4%] animate-spin-slow rounded-full border border-dashed border-white/10" />
           <Globe className="mx-auto max-w-[620px]" />
-          <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs text-white/35">
-            Arrastra el globo
-          </p>
         </div>
       </div>
 
