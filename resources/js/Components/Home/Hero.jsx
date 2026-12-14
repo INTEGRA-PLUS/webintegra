@@ -34,7 +34,7 @@ export default function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping-slow rounded-full bg-tevesat-glow opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-tevesat-glow" />
             </span>
-            Internet rural · Cundinamarca y Tolima
+            Conectamos tu mundo, facilitamos tu vida.
           </div>
 
           <h1 className="text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl animate-fadeIn">
@@ -43,8 +43,8 @@ export default function Hero() {
           </h1>
 
           <p className="mt-7 max-w-lg text-lg leading-relaxed text-white/60 animate-fadeIn" style={{ animationDelay: '120ms' }}>
-            Internet por fibra óptica y radio, y TV digital para hogares, fincas y negocios
-            rurales, con atención cercana desde nuestra sede en {empresa.sede.nombre}.
+            Fibra óptica, radioenlace y TV digital para hogares y empresas, con cobertura regional
+            y despliegue a medida en cualquier ciudad o zona rural.
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row animate-fadeIn" style={{ animationDelay: '220ms' }}>
@@ -119,7 +119,7 @@ export default function Hero() {
         <div className="flex w-max animate-marquee gap-12 pr-12 text-sm font-medium uppercase tracking-[0.3em] text-white/50">
           {[...empresa.cobertura, ...empresa.cobertura, ...empresa.cobertura, ...empresa.cobertura].map((m, i) => (
             <span key={i} className="flex items-center gap-12">
-              {m.nombre}
+              {empresa.etiqueta(m)}
               <span className="h-1.5 w-1.5 rounded-full bg-tevesat-glow/70" />
             </span>
           ))}

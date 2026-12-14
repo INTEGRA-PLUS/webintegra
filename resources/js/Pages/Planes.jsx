@@ -8,6 +8,7 @@ import SectionTitle from '../Components/Home/SectionTitle';
 import FinalCta from '../Components/Home/FinalCta';
 import Reveal from '../Components/Fx/Reveal';
 import PlanTabs from '../Components/Plans/PlanTabs';
+import empresa from '../config/empresa';
 
 /**
  * Planes - Página completa de planes (/planes): fibra, radio y TV digital.
@@ -22,7 +23,7 @@ const INCLUDED = [
 const FAQS = [
   {
     q: '¿En qué municipios tienen servicio?',
-    a: 'Prestamos el servicio en Pandi, Chinauta, San Bernardo, Cabrera e Icononzo. Escríbenos con tu vereda o dirección y verificamos la cobertura.',
+    a: `Prestamos el servicio en ${empresa.municipiosTexto}. Escríbenos con tu vereda o dirección y verificamos la cobertura.`,
   },
   {
     q: '¿Los precios incluyen IVA?',

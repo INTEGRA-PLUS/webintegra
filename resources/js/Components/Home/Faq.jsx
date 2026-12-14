@@ -12,14 +12,14 @@ import empresa, { waLink } from '../../config/empresa';
 const FAQS = [
   {
     q: '¿Cómo sé si tengo cobertura en mi zona?',
-    a: `Prestamos el servicio en ${empresa.municipios.join(', ')}. Escríbenos por WhatsApp con tu vereda o dirección y verificamos la disponibilidad en tu sector.`,
+    a: `Prestamos el servicio en ${empresa.municipiosTexto}. Escríbenos por WhatsApp con tu vereda o dirección y verificamos la disponibilidad en tu sector.`,
   },
   {
     q: '¿Cuánto cuestan los planes?',
     a: 'Tenemos planes desde $50.000 al mes. Los precios están en pesos colombianos y no incluyen IVA; los encuentras todos en la sección Planes.',
   },
   {
-    q: '¿Dónde puedo atenderme en persona?',
+    q: '¿Dónde me pueden atender presencialmente?',
     a: `En nuestra sede principal: ${empresa.direccion}.`,
   },
   {

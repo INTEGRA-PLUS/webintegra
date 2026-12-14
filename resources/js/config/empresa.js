@@ -39,8 +39,9 @@ const empresa = {
   cobertura: [
     { nombre: 'Pandi', departamento: 'Cundinamarca', lat: 4.1906, lon: -74.4872, sede: true },
     { nombre: 'Chinauta', departamento: 'Cundinamarca', lat: 4.2667, lon: -74.4667 },
-    { nombre: 'San Bernardo', departamento: 'Cundinamarca', lat: 4.1793, lon: -74.4229 },
-    { nombre: 'Cabrera', departamento: 'Cundinamarca', lat: 3.9856, lon: -74.4836 },
+    // proximamente: se muestra con asterisco («* Próximamente»).
+    { nombre: 'Venecia', departamento: 'Cundinamarca', lat: 4.0889, lon: -74.4778, proximamente: true },
+    { nombre: 'Cabrera', departamento: 'Cundinamarca', lat: 3.9856, lon: -74.4836, proximamente: true },
     { nombre: 'Icononzo', departamento: 'Tolima', lat: 4.1773, lon: -74.5328 },
   ],
 
@@ -52,7 +53,17 @@ const empresa = {
   },
 };
 
-// Lista simple de nombres (textos como "Pandi, Chinauta, …").
-empresa.municipios = empresa.cobertura.map((m) => m.nombre);
+// Nombre con asterisco si el municipio está «próximamente».
+empresa.etiqueta = (m) => (m.proximamente ? `${m.nombre}*` : m.nombre);
+
+// Lista simple de nombres (textos como "Pandi, Chinauta, Venecia*…").
+empresa.municipios = empresa.cobertura.map(empresa.etiqueta);
+empresa.hayProximamente = empresa.cobertura.some((m) => m.proximamente);
+empresa.notaProximamente = '* Próximamente';
+
+// Frase para textos corridos: "Pandi, Chinauta, Venecia*, Cabrera* e Icononzo (* próximamente)".
+empresa.municipiosTexto =
+  empresa.municipios.slice(0, -1).join(', ') + ' e ' + empresa.municipios.at(-1) +
+  (empresa.hayProximamente ? ' (* próximamente)' : '');
 
 export default empresa;

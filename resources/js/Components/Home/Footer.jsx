@@ -69,7 +69,7 @@ export default function Footer() {
               <img src="/images/empresa/logo.png" alt={import.meta.env.VITE_NOMBRE_EMPRESA} className="h-10 w-auto" />
             </Link>
             <p className="mt-6 max-w-xs leading-relaxed text-white/55">
-              Internet para hogares, fincas y empresas de zonas rurales. {empresa.eslogan}.
+              Internet por fibra óptica, radioenlace y TV digital sin fronteras: conectamos hogares, fincas y empresas en zonas urbanas y rurales.
             </p>
             <div className="mt-6 flex gap-2">
               {redes.map(({ Icon, href, label }) => (

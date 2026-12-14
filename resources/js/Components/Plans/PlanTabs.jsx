@@ -44,6 +44,12 @@ export default function PlanTabs({ className = '' }) {
           </Reveal>
         ))}
       </div>
+
+      {active !== 'tv' && (
+        <p className="mt-8 text-center text-sm text-gray-500">
+          Usa tu propio router o alquila el equipo por $10.000 adicionales al mes.
+        </p>
+      )}
     </div>
   );
 }

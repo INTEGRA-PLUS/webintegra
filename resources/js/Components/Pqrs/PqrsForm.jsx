@@ -209,7 +209,7 @@ export default function PqrsForm() {
             <label className={labelClass} htmlFor="pqrs-municipio">Municipio</label>
             <select id="pqrs-municipio" name="municipio" value={form.municipio} onChange={handleChange} className={inputClass}>
               {empresa.cobertura.map((m) => (
-                <option key={m.nombre} value={m.nombre}>{m.nombre} ({m.departamento})</option>
+                <option key={m.nombre} value={m.nombre}>{m.nombre} ({m.departamento}){m.proximamente ? ' · próximamente' : ''}</option>
               ))}
             </select>
           </div>

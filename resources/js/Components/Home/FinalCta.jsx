@@ -16,7 +16,7 @@ export default function FinalCta() {
           El mundo está a <span className="text-gradient-brand">un mensaje</span> de distancia.
         </h2>
         <p className="mx-auto mt-6 max-w-xl text-lg text-white/60">
-          Escríbenos y te ayudamos a elegir el plan para tu hogar, tu finca o tu negocio.
+          Escríbenos y te ayudamos a elegir o diseñar la solución ideal para tu hogar, negocio o empresa.
         </p>
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
           <a

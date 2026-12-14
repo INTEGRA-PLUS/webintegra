@@ -167,7 +167,7 @@ export default function Normatividad() {
               <Dato label="Razón social">{empresa.razonSocial}</Dato>
               <Dato label="NIT">{empresa.nit}</Dato>
               <Dato label="Sede principal">{empresa.direccion}</Dato>
-              <Dato label="Municipios con servicio">{empresa.municipios.join(', ')}</Dato>
+              <Dato label="Municipios con servicio">{empresa.municipiosTexto}</Dato>
             </dl>
             <p className="pt-2 font-semibold text-tevesat-ink">Canales de atención</p>
             <div className="grid gap-3 sm:grid-cols-3">

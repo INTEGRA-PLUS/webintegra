@@ -71,9 +71,9 @@ export default function Coverage() {
                       }`}
                     >
                       <span>
-                        <span className="block font-semibold">{n.nombre}</span>
+                        <span className="block font-semibold">{empresa.etiqueta(n)}</span>
                         <span className="text-xs text-white/45">
-                          {n.departamento}{n.sede ? ' · Sede principal' : ''}
+                          {n.departamento}{n.sede ? ' · Sede principal' : ''}{n.proximamente ? ' · Próximamente' : ''}
                         </span>
                       </span>
                       <span className={`h-2.5 w-2.5 rounded-full ${on ? 'bg-tevesat-glow shadow-[0_0_12px_rgba(95,208,226,0.9)]' : 'bg-white/20'}`} />
@@ -82,6 +82,9 @@ export default function Coverage() {
                 );
               })}
             </ul>
+            {empresa.hayProximamente && (
+              <p className="mt-3 text-xs text-white/45">{empresa.notaProximamente}</p>
+            )}
 
             <a
               href={waLink(`Hola, quiero saber si tienen cobertura en mi vereda de ${current.nombre}.`)}
@@ -151,7 +154,7 @@ export default function Coverage() {
                       fontWeight={on ? 600 : 400}
                       fontFamily="Outfit, sans-serif"
                     >
-                      {n.nombre}
+                      {empresa.etiqueta(n)}
                     </text>
                   </g>
                 );
